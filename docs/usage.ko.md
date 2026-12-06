@@ -15,7 +15,7 @@ uv, pip, POSIX 환경의 독립 실행형(standalone) 설치 프로그램, Windo
 
 스킬은 session-peer 0.9.1 이상에서 공통으로 사용할 수 있는 기본 명령을 안내합니다. `--allow-inactive-codex-home`과 `--relay-login`은 session-peer 1.0.0 이상에서만 사용할 수 있습니다. macOS·Linux 수신기 정책의 `codexBin` 기능과 `attemptId`로 이벤트를 연결하는 Relay 진단에는 session-peer 1.0.1 이상이 필요합니다. 선택 기능인 페어링 기기 전송에는 `session-peer[relay]` extra(추가 설치 옵션, Unix·Python 3.11 이상)가 필요합니다.
 
-공개 Python CLI 기능 범위의 기준 버전은 session-peer 1.6.0입니다.
+공개 Python CLI 기능 범위의 기준 버전은 session-peer 1.7.0입니다.
 
 ## 기존 Relay 런타임 선택과 페어링 기기 검색
 
@@ -63,7 +63,7 @@ Python 1.1.0 이상은 외부 메시지 본문의 모든 줄을 인용하고 발
 
 ## Python 1.3 사용 절차
 
-아래 선택 절차에는 Python 런타임 1.3.0 이상이 필요합니다. 기본 CLI 호환성 하한은 0.9.1이며, 공개 CLI 기능 범위 기준은 1.6.0입니다. 실제 선택된 런타임 버전과 명령 도움말의 지원 여부를 확인하고, 각 기능의 플랫폼·권한 요구 사항도 확인합니다. 수신기 `codexBin`의 개별 최소 버전 1.0.1은 유지합니다. 실험적 handoff는 `runtime-min-version`과 `runtime-full-version`이 나타내는 명령 범위에서 제외합니다. [공개 런타임 릴리스](https://github.com/abruption/session-peer/releases/tag/v1.3.0)를 참고합니다.
+아래 선택 절차에는 Python 런타임 1.3.0 이상이 필요합니다. 기본 CLI 호환성 하한은 0.9.1이며, 공개 CLI 기능 범위 기준은 1.7.0입니다. 실제 선택된 런타임 버전과 명령 도움말의 지원 여부를 확인하고, 각 기능의 플랫폼·권한 요구 사항도 확인합니다. 수신기 `codexBin`의 개별 최소 버전 1.0.1은 유지합니다. 실험적 handoff는 `runtime-min-version`과 `runtime-full-version`이 나타내는 명령 범위에서 제외합니다. [공개 런타임 릴리스](https://github.com/abruption/session-peer/releases/tag/v1.3.0)를 참고합니다.
 
 - [전송 설명](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#delivery-explanation): 일반 메시지 입력을 받는 `send --dry-run --explain`은 로컬·SSH·페어링 경로를 지원하며 텍스트로만 출력합니다. `doctor --explain`은 진단 시점의 상태를 설명하며 특정 대상의 수신 준비를 판정하지 않습니다. `handoff status --explain`은 저장된 읽기 전용 근거를 설명합니다. JSON 조합과 handoff SEND의 correlation·ACK·observe·wait 조합은 거부됩니다. 설명은 기존 결과를 재사용하며 추가 검사·활성화·제출·수신 확인 권한을 만들지 않습니다. 기존 dry-run 버전 검사는 별개입니다. 페어링 경로의 추가 정보는 기존 검사로 지원 여부를 협의하고 허용 목록과 8 KiB 한도를 적용합니다. 이전 수신기에서는 확인된 네이티브 정보만 유지하고 없는 정보는 unknown으로 남깁니다. 미리보기는 권한·대상 예약·ACK를 부여하지 않습니다. 종료 코드 0만으로 미제출을 단정할 수 없으며, unknown이나 예기치 않은 제출도 자동 재전송을 허용하지 않습니다. wake에는 여전히 사용자의 명시적 요청이 필요합니다.
 - [경로 프리셋](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#route-presets)과 별도의 [수신자 주소록](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#recipient-addressbook-v130)은 macOS·Linux의 로컬·SSH Claude·Codex만 지원합니다. 항목 관리는 사용자 요청에 따라 수행합니다. `preset show`는 저장된 경로와 revision을 읽고, `list --preset`은 현재 세션을 검색합니다. 실제 프리셋 전송에는 `--to`와 `--preset-revision`이 필요하며 replace/remove는 `--expect-revision`을 사용합니다. 값의 해시인 `dp1`은 같은 이름·경로를 복원하면 같은 값이 되며, 이후 변경으로 이미 경로를 해석한 호출이 취소되지는 않습니다. 주소를 add/reselect하기 전에는 `address resolve` 결과와 관측 revision인 `as1`을 검토합니다. 실제 전송에는 현재 `--address-revision`(`ab1`)과 정확한 정규 대상인 `--confirm-target`이 필요합니다. reselect/remove는 revision을 검사하고, add/reselect할 때마다 새 binding ID를 만듭니다. Claude는 `tg1`을 유지합니다. Codex의 `aw1`은 다시 검사하는 writer 관측값이며, 세대 구분은 지원하지 않고 저장소·실행 인스턴스의 원자적 일관성도 보증하지 않습니다. SSH는 실제 선택 연결에서 검증한 키를 연결 정보에 저장하고 전송 시 고정합니다. discover는 명시적으로 선택한 주소를 최대 16개 검사하며, 같은 경로·홈·키 조건을 묶고 일부 실패도 보존합니다. 네트워크 스캔·브로드캐스트·자동 재선택은 추가하지 않습니다. 이름표와 revision은 사람을 인증하거나 권한·ACK를 증명하지 않습니다. 비공개 저장소·ACL·마운트 검사에서 거부되면 운영자 검토를 위해 중단하고, 권한을 복구하거나 다른 경로로 자동 대체하지 않습니다.
@@ -104,7 +104,7 @@ Node Control의 Better Auth/core 1.7.7 변경은 Python 배포물 밖에 있으�
 
 ## Python 1.4 MCP 사용 절차
 
-아래 선택 MCP 도구와 구조화된 CLI 미리보기는 [공개 런타임 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0), 소스 `476c67e636ef02cb93797dd2f42252dfe577625f`에서 지원합니다. 사용 전에 선택한 CLI의 버전·도움말을 확인하고, MCP를 호출할 때는 실행 중인 서버의 패키지 환경도 확인합니다. 이전 버전의 개발 도움말은 공개 기능 지원의 증거가 아닙니다. 기본 CLI 호환성 하한은 0.9.1이며 수신기 `codexBin`의 개별 하한 1.0.1은 유지합니다. 이 개정판은 새 선택 경로를 안내하므로 공개 기능 범위 기준은 1.6.0입니다. 기존 1.3.0·1.3.2의 기능 요구 버전과 링크는 여전히 유효합니다.
+아래 선택 MCP 도구와 구조화된 CLI 미리보기는 [공개 런타임 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0), 소스 `476c67e636ef02cb93797dd2f42252dfe577625f`에서 지원합니다. 사용 전에 선택한 CLI의 버전·도움말을 확인하고, MCP를 호출할 때는 실행 중인 서버의 패키지 환경도 확인합니다. 이전 버전의 개발 도움말은 공개 기능 지원의 증거가 아닙니다. 기본 CLI 호환성 하한은 0.9.1이며 수신기 `codexBin`의 개별 하한 1.0.1은 유지합니다. 이 개정판은 새 선택 경로를 안내하므로 공개 기능 범위 기준은 1.7.0입니다. 기존 1.3.0·1.3.2의 기능 요구 버전과 링크는 여전히 유효합니다.
 
 런타임 공개가 별도로 관리되는 이 스킬을 발행하거나 설치하지는 않습니다. 기록된 소스·해시를 검증한 뒤 별도로 승인된 공개 스킬 릴리스만 채택합니다. 스킬의 PR·병합·태그·발행과 정확한 공개 스킬 소스에 따른 Python 호환 사본 갱신은 별개 작업입니다.
 
@@ -163,6 +163,20 @@ SDK 2의 Python 속성과 camelCase wire 별칭은 내부에서 맞춥니다. �
 
 [MCP 페이지 조회 계약](https://github.com/abruption/session-peer/blob/v1.6.2/docs/mcp.md#bounded-session-listing-393)을 참고합니다. standalone 설치 검증기의 시작 단계 보호를 적용하려면 검증된 1.6.1 이상의 `install.sh` 자산을 사용합니다. 1.6.2 Control 핫픽스는 태그가 지정된 소스와 lockfile로 서비스를 별도 빌드·배포해야 적용됩니다. [설치 프로그램 릴리스](https://github.com/abruption/session-peer/releases/tag/v1.6.1) · [Control 릴리스](https://github.com/abruption/session-peer/releases/tag/v1.6.2)
 
+## Python 1.6.3 Windows 회신과 Relay 가용성
+
+Windows의 Claude 세션 간 직접 로컬 전송에서는 발신자 메타데이터와 회신을 활성화하고 발신 세션의 수신함을 확인할 수 있을 때 네이티브 회신 경로를 제공할 수 있습니다. SSH 전송은 발신 측에서 만든 회신 정보를 보존합니다. 호스트를 넘어 Windows 발신자에게 회신할 때도 목적지를 확인한 뒤 전체 `Reply-To` URI를 `send --to`에 전달합니다. PowerShell `Reply:` 명령은 호환성을 위해 표시됩니다. 회신 경로를 생략하려면 `--no-reply-to`를 사용합니다. [1.6.3 릴리스](https://github.com/abruption/session-peer/releases/tag/v1.6.3)를 참고합니다.
+
+Abruption의 호스팅 Relay는 2026-11-27에 종료됐습니다. Direct 페어링과 운영자가 구성한 자체 호스팅 Relay는 계속 사용할 수 있습니다. `--relay-login`을 쓰기 전에 해당 배포 환경에 호환되는 Control이 있는지 확인합니다. 1.6.3의 Control 의존성 갱신은 태그가 가리키는 소스와 잠금 파일로 서비스를 별도 빌드하고 배포해야 적용됩니다. [종료 공지](https://github.com/abruption/session-peer/issues/413)를 참고합니다.
+
+## Python 1.7 로컬 Codex 활성 턴 입력
+
+사용자가 실행 중인 특정 Codex 턴에 입력을 보내 달라고 명시한 경우에 `steer`를 사용합니다. 일반 `send`의 입력은 계속 큐에 들어갑니다. 1.7.0에서는 Python 3.11 이상, 선택한 CLI 환경에 설치된 `session-peer[steering]` 추가 패키지, 이미 실행 중인 네이티브 Codex 0.174.0 App Server가 필요합니다. 두 `steer` 하위 명령의 도움말을 확인합니다. Linux/macOS에서는 비공개 Unix 소켓을 사용하고, Windows에서는 기능 토큰으로 인증하는 IPv4 루프백 연결을 사용합니다. Windows 서버 토큰은 비공개로 유지합니다.
+
+정확한 `codex:UUID`와 신뢰할 수 있는 Codex 실행 파일 및 예상 Codex 홈의 절대 경로를 지정해 `steer inspect`를 실행합니다. 대상, 엔드포인트, 실행 파일과 홈을 그대로 유지하고 반환된 `targetToken`을 60초 안에 `steer submit --target-token`에 전달합니다. 토큰은 재사용할 수 있으며 중복 제출을 막지 않습니다. Dry-run은 연결과 메타데이터를 검사하며 입력을 보내지 않습니다. 승인된 제출에는 최대 64 KiB의 UTF-8 메시지 하나를 사용합니다. Linux/macOS에서는 `--stdin`, 지원되는 모든 플랫폼에서는 `--message-file`을 쓸 수 있습니다.
+
+`--json`으로 `status`와 `submitted`를 확인합니다. `accepted`는 관측한 턴에 대한 제출을 App Server가 수락했다는 뜻입니다. 종료 코드가 0이 아니라는 사실만으로는 미제출을 확인할 수 없습니다. 메시지 소비, ACK, 작업 완료는 별도 근거로 확인합니다. `unknown`이면 원래 시도와 결과를 보존하고 자동 재시도나 `send` 전환을 하지 않습니다. 명령 예시와 Windows 토큰 설정은 [CLI 레퍼런스](https://github.com/abruption/session-peer/blob/v1.7.0/docs/cli-reference.md#local-codex-steering)를 참고합니다.
+
 ## 스킬 설치
 
 ```bash
@@ -188,11 +202,11 @@ npx -y skills@latest update session-peer --global --yes
 
 업데이트 명령은 설치할 때 기록한 소스 ref를 확인합니다. 태그에 고정했다면 최신이라는 결과는 그 태그의 내용이 바뀌지 않았다는 뜻이며, GitHub의 최신 릴리스로 이동한다는 뜻은 아닙니다. `skills@latest`는 스킬 버전이 아니라 Skills CLI 버전을 선택합니다. 더 새로운 공개 스킬을 채택하려면 기존 관리자·에이전트·복사/링크 방식을 유지해 승인된 새 태그를 명시적으로 다시 추가합니다. lock 파일을 직접 편집하거나 개발 `main`으로 바꾸어 고정을 우회하지 않습니다. [Skills CLI 고정 ref 업데이트 구현](https://github.com/vercel-labs/skills/blob/e781cb4d07433dfe1d19e924ed45cc61738c55ec/src/update.ts#L701)을 참고합니다.
 
-특정 릴리스로 버전을 고정하여 설치하려면 해당 태그를 사용합니다(예: `v0.6.0`).
+버전을 고정해 설치하려면 공개된 스킬 릴리스의 태그를 사용합니다. 아래 명령은 `v0.7.0` 공개 이후에 사용할 수 있습니다.
 
 ```bash
 npx -y skills@latest add \
-  https://github.com/abruption/session-peer-skill/tree/v0.6.0/session-peer \
+  https://github.com/abruption/session-peer-skill/tree/v0.7.0/session-peer \
   --skill session-peer --global \
   --agent claude-code --agent codex --agent antigravity \
   --copy --yes
@@ -212,7 +226,7 @@ npx -y skills@latest add \
 
 ## Codex 회신 대기
 
-Codex는 큐(대기열)를 통해 메시지를 받으며, 진행 중인 턴(한 차례의 작업)이 끝난 뒤에야 메시지를 읽습니다. 따라서 스킬은 작업 중인 Codex 세션에서 회신이 오지 않는 것을 정상으로 보고, 요청을 다시 보내거나 회신을 재촉하지 않습니다. 다음 단계를 진행하려면 회신이 필요한 경우, 에이전트는 요청과 회신을 연결하는 식별자(correlation token)와 재개할 단계를 기록한 뒤 턴을 종료하여 작업을 일시 중지합니다. 같은 식별자의 회신이 도착하면 기록한 단계부터 재개합니다. Codex 송신자도 자신의 큐로 회신을 받으므로 다른 작업을 계속하면 회신을 받는 시점이 늦어집니다.
+일반 `send`로 Codex에 보낸 입력은 진행 중인 턴이 끝날 때까지 큐에서 대기합니다. 따라서 스킬은 작업 중인 Codex 세션에서 회신이 오지 않는 것을 정상으로 보고, 요청을 다시 보내거나 회신을 재촉하지 않습니다. 다음 단계를 진행하려면 회신이 필요한 경우, 에이전트는 요청과 회신을 연결하는 식별자(correlation token)와 재개할 단계를 기록한 뒤 턴을 종료하여 작업을 일시 중지합니다. 같은 식별자의 회신이 도착하면 기록한 단계부터 재개합니다. Codex 송신자도 자신의 큐로 회신을 받으므로 다른 작업을 계속하면 회신을 받는 시점이 늦어집니다.
 
 ## 정본과 호환 사본
 
