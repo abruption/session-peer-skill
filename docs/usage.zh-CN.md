@@ -15,7 +15,7 @@ uv、pip、POSIX 独立安装程序以及 Windows 原生环境的安装方式，
 
 本技能介绍的基本命令由 session-peer 0.9.1 及更高版本共同支持。`--allow-inactive-codex-home` 和 `--relay-login` 需要 session-peer 1.0.0 或更高版本。macOS/Linux 接收端策略中的 `codexBin`，以及使用 `attemptId` 关联连接尝试的 Relay 诊断，需要 session-peer 1.0.1 或更高版本。可选的配对设备传输需要 `session-peer[relay]` 附加依赖项（extra）（Unix、Python 3.11 或更高版本）。
 
-已发布 Python CLI 功能的覆盖基准为 session-peer 1.6.0。
+已发布 Python CLI 功能的覆盖基准为 session-peer 1.7.0。
 
 ## 选择现有 Relay 运行时并发现配对设备
 
@@ -57,7 +57,7 @@ Python 1.1.0 及更高版本会引用外部消息正文的每一行，并将有�
 
 ## Python 1.3 使用流程
 
-以下可选流程需要 Python 运行时 1.3.0 或更高版本。基本 CLI 兼容性下限仍为 0.9.1，已发布 CLI 功能的覆盖基准为 1.6.0。应检查实际选用的运行时版本及命令帮助中明确的支持信息，同时核对各功能的平台和权限要求。接收器 `codexBin` 的独立最低版本仍为 1.0.1。实验性 handoff 不属于 `runtime-min-version` 和 `runtime-full-version` 所表示的命令覆盖范围。请参阅[已发布的运行时版本](https://github.com/abruption/session-peer/releases/tag/v1.3.0)。
+以下可选流程需要 Python 运行时 1.3.0 或更高版本。基本 CLI 兼容性下限仍为 0.9.1，已发布 CLI 功能的覆盖基准为 1.7.0。应检查实际选用的运行时版本及命令帮助中明确的支持信息，同时核对各功能的平台和权限要求。接收器 `codexBin` 的独立最低版本仍为 1.0.1。实验性 handoff 不属于 `runtime-min-version` 和 `runtime-full-version` 所表示的命令覆盖范围。请参阅[已发布的运行时版本](https://github.com/abruption/session-peer/releases/tag/v1.3.0)。
 
 - [发送说明](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#delivery-explanation)：`send --dry-run --explain` 使用常规消息输入，支持本地、SSH 和配对路由，仅输出文本。`doctor --explain` 描述诊断时刻的状态，而非所选目标的就绪状态；`handoff status --explain` 描述已保存的只读证据。与 JSON 以及 handoff SEND 的 correlation、ACK、observe、wait 组合均被拒绝。说明复用现有结果，不增加探测、激活、提交或收据权限；原有 dry-run 版本检查另行执行。配对上下文由现有探测协商，受允许列表和 8 KiB 上限约束；较旧接收器保留已知的原生事实，缺失信息保持 unknown。预览不授予权限、不预留目标，也不证明 ACK。退出码 0 本身不能证明没有提交；unknown 或意外提交均不允许自动重发。wake 仍需用户明确要求。
 - [路由预设](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#route-presets)和独立的[接收者地址簿](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#recipient-addressbook-v130)仅支持 macOS、Linux 的本地或 SSH Claude、Codex。仅按用户请求管理条目。`preset show` 读取已存路由及修订值，`list --preset` 搜索当前会话。实际预设发送要求 `--to` 和 `--preset-revision`；replace/remove 使用 `--expect-revision`。`dp1` 是值的哈希，恢复相同名称和路由会得到相同值；后续修改不会取消已完成路由展开的调用。地址 add/reselect 前，应结合观测修订值 `as1` 审查 `address resolve` 的结果；实际发送要求当前 `--address-revision`（`ab1`）及精确的规范目标 `--confirm-target`。reselect/remove 检查修订值，每次 add/reselect 都创建新的 binding ID。Claude 保留 `tg1`；Codex 的 `aw1` 是重新检查的 writer 观测值，不支持代次识别，也不保证存储或运行实例的原子一致性。SSH 绑定实际选择连接中验证的密钥，并在发送时固定使用。discover 最多检查明确选择的 16 个地址，合并相同路由、home 和密钥上下文，并保留部分失败结果；不会增加网络扫描、广播或自动重选。标签和修订值不认证人员、不授予权限，也不证明 ACK。私有存储、ACL 或挂载检查拒绝时，应停止并交由操作人员审查，不得修复权限或自动改走其他路由。
@@ -98,7 +98,7 @@ Node Control 的 Better Auth/core 1.7.7 修改不属于 Python 制品，需要�
 
 ## Python 1.4 MCP 使用流程
 
-以下可选 MCP 工具及结构化 CLI 预览由[已发布运行时 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0)、源码 `476c67e636ef02cb93797dd2f42252dfe577625f` 支持。使用前应检查所选 CLI 的版本和帮助信息；调用 MCP 时，还应检查运行中服务器的包环境；旧版本的开发版帮助并不证明公开功能支持。基本 CLI 兼容性下限仍为 0.9.1，接收器 `codexBin` 的独立下限仍为 1.0.1。本技能修订版介绍了新的可选路径，因此公开覆盖基准为 1.6.0。历史上的 1.3.0、1.3.2 功能要求与链接继续有效。
+以下可选 MCP 工具及结构化 CLI 预览由[已发布运行时 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0)、源码 `476c67e636ef02cb93797dd2f42252dfe577625f` 支持。使用前应检查所选 CLI 的版本和帮助信息；调用 MCP 时，还应检查运行中服务器的包环境；旧版本的开发版帮助并不证明公开功能支持。基本 CLI 兼容性下限仍为 0.9.1，接收器 `codexBin` 的独立下限仍为 1.0.1。本技能修订版介绍了新的可选路径，因此公开覆盖基准为 1.7.0。历史上的 1.3.0、1.3.2 功能要求与链接继续有效。
 
 运行时发布不会发布或安装此独立管理的技能。须核对记录的源码和哈希后，才可采用另行批准的已发布技能版本。技能 PR、合并、标签、发布，以及依据准确的已发布技能源码更新 Python 兼容副本，都是独立操作。
 
@@ -157,6 +157,20 @@ SDK 2 的 Python 属性与 camelCase wire 别名在内部适配。不要假定�
 
 参见 [MCP 分页查询契约](https://github.com/abruption/session-peer/blob/v1.6.2/docs/mcp.md#bounded-session-listing-393)。要采用 standalone 验证程序的启动保护，请使用经过验证的 1.6.1 或更新版本的 `install.sh` 资产。Control 1.6.2 补丁需要使用标签对应的源码和 lockfile 单独构建和部署服务。[安装程序发布](https://github.com/abruption/session-peer/releases/tag/v1.6.1) · [Control 发布](https://github.com/abruption/session-peer/releases/tag/v1.6.2)
 
+## Python 1.6.3 Windows 回复与 Relay 可用性
+
+在 Windows 上的 Claude 会话之间直接发送本机消息时，如果已启用发送方元数据和回复，并且检测到发起会话的收件箱，消息可附带 Claude 原生回复路径。SSH 发送会保留发送方构造的回复信息。确认目标后，将完整的 `Reply-To` URI 传给 `send --to`。跨主机回复 Windows 发送方时也使用该 URI。PowerShell 的 `Reply:` 命令用于兼容性显示。使用 `--no-reply-to` 可省略回复路径。参见 [1.6.3 发布说明](https://github.com/abruption/session-peer/releases/tag/v1.6.3)。
+
+Abruption 托管的 Relay 已于 2026-11-27 停止服务。Direct 配对和由运维人员配置的自托管 Relay 仍可使用。使用 `--relay-login` 前，请确认目标部署提供兼容的 Control。1.6.3 的 Control 依赖更新需要使用对应标签的源代码和锁文件单独构建和部署服务。参见[停运公告](https://github.com/abruption/session-peer/issues/413)。
+
+## Python 1.7 本机 Codex 活动轮次输入
+
+仅在用户明确要求向特定活动 Codex 轮次提供输入时使用 `steer`。普通 `send` 仍将输入加入队列。1.7.0 需要 Python 3.11 或更新版本、安装在所选 CLI 环境中的 `session-peer[steering]` 附加依赖，以及已运行的原生 Codex 0.174.0 App Server。请检查两个 `steer` 子命令的帮助。Linux/macOS 使用私有 Unix 套接字，Windows 使用经能力令牌认证的 IPv4 环回连接。请妥善保管 Windows 服务端令牌。
+
+先运行 `steer inspect`，指定准确的 `codex:UUID`，以及可信 Codex 可执行文件和预期主目录的绝对路径。使用同一目标、端点、可执行文件和主目录，在 60 秒内将返回的 `targetToken` 传给 `steer submit --target-token`。此令牌可以重复使用，且无法防止重复提交。试运行会检查连接和元数据，不提交输入。获准提交时，提供一条最多 64 KiB 的 UTF-8 消息。Linux/macOS 可使用 `--stdin`，所有受支持的平台均可使用 `--message-file`。
+
+通过 `--json` 查看 `status` 和 `submitted`。`accepted` 表示 App Server 已接受针对所观察轮次的提交。仅凭非零退出码无法确定输入是否已提交。消息消费、ACK 和任务完成需要另行确认。遇到 `unknown` 时保留结果和原始尝试，不要自动重试或切换到 `send`。命令示例及 Windows 令牌配置参见 [CLI 参考](https://github.com/abruption/session-peer/blob/v1.7.0/docs/cli-reference.md#local-codex-steering)。
+
 ## 安装技能
 
 ```bash
@@ -182,11 +196,11 @@ npx -y skills@latest update session-peer --global --yes
 
 update 命令检查安装时记录的源码 ref。若已固定标签，显示已是最新仅表示该标签内容未变，并不表示切换到 GitHub 最新发布。`skills@latest` 选择的是 Skills CLI 版本，而非技能版本。采用更新的公开技能时，应保留原管理器、代理及复制/链接方式，显式重新添加获准的新标签。不要手动编辑 lock 文件或切换到开发 `main` 来绕过固定。参见[Skills CLI 固定 ref 更新实现](https://github.com/vercel-labs/skills/blob/e781cb4d07433dfe1d19e924ed45cc61738c55ec/src/update.ts#L701)。
 
-需要固定某个版本时，请安装对应标签，例如 `v0.6.0`：
+需要固定版本时，请使用已发布技能的标签。以下命令适用于 `v0.7.0` 发布后。
 
 ```bash
 npx -y skills@latest add \
-  https://github.com/abruption/session-peer-skill/tree/v0.6.0/session-peer \
+  https://github.com/abruption/session-peer-skill/tree/v0.7.0/session-peer \
   --skill session-peer --global \
   --agent claude-code --agent codex --agent antigravity \
   --copy --yes
@@ -206,7 +220,7 @@ npx -y skills@latest add \
 
 ## 等待 Codex 回复
 
-Codex 通过队列接收消息，并且只在当前回合结束后读取。因此，技能会把正在工作的 Codex 会话暂未回复视为正常状态，不会重新发送请求或催促回复。当下一步依赖回复时，智能体会记录关联令牌（correlation token）和要恢复的步骤，并结束当前回合以暂停工作；收到匹配的回复后，从记录的步骤继续。Codex 发送方同样通过自己的队列接收回复，继续其他工作会推迟回复的接收。
+通过普通 `send` 发送给 Codex 的输入会在队列中等待，直至当前回合结束。因此，技能会把正在工作的 Codex 会话暂未回复视为正常状态，不会重新发送请求或催促回复。当下一步依赖回复时，智能体会记录关联令牌（correlation token）和要恢复的步骤，并结束当前回合以暂停工作；收到匹配的回复后，从记录的步骤继续。Codex 发送方同样通过自己的队列接收回复，继续其他工作会推迟回复的接收。
 
 ## 权威来源
 

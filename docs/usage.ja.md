@@ -15,7 +15,7 @@ uv、pip、POSIX 向けスタンドアロンインストーラー、およびネ
 
 このスキルでは、session-peer 0.9.1 以降で共通して使える基本コマンドを案内します。`--allow-inactive-codex-home` と `--relay-login` は session-peer 1.0.0 以降でのみ使用できます。macOS/Linux の受信側ポリシーで使う `codexBin` と、`attemptId` で接続試行を関連付けた Relay 診断には session-peer 1.0.1 以降が必要です。オプションのペアリング済みデバイス転送には `session-peer[relay]` extra（Unix、Python 3.11 以降）が必要です。
 
-公開 Python CLI の機能範囲の基準は session-peer 1.6.0 です。
+公開 Python CLI の機能範囲の基準は session-peer 1.7.0 です。
 
 ## 既存の Relay ランタイムの選択とペアリング済み機器の検索
 
@@ -59,7 +59,7 @@ Python 1.1.0 以降では、外部メッセージ本文のすべての行を引�
 
 ## Python 1.3 の利用手順
 
-以下のオプション手順には Python ランタイム 1.3.0 以降が必要です。基本 CLI の互換性下限は 0.9.1、公開 CLI の機能範囲の基準は 1.6.0 です。実際に選択されたランタイムのバージョンとコマンドのヘルプで対応を確認し、各機能のプラットフォームと権限の要件も確認します。受信機の `codexBin` 固有の最低バージョン 1.0.1 は維持します。実験的 handoff は `runtime-min-version` と `runtime-full-version` が示すコマンドの対応範囲に含めません。[公開済みランタイムのリリース](https://github.com/abruption/session-peer/releases/tag/v1.3.0)を参照してください。
+以下のオプション手順には Python ランタイム 1.3.0 以降が必要です。基本 CLI の互換性下限は 0.9.1、公開 CLI の機能範囲の基準は 1.7.0 です。実際に選択されたランタイムのバージョンとコマンドのヘルプで対応を確認し、各機能のプラットフォームと権限の要件も確認します。受信機の `codexBin` 固有の最低バージョン 1.0.1 は維持します。実験的 handoff は `runtime-min-version` と `runtime-full-version` が示すコマンドの対応範囲に含めません。[公開済みランタイムのリリース](https://github.com/abruption/session-peer/releases/tag/v1.3.0)を参照してください。
 
 - [送信説明](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#delivery-explanation)：通常のメッセージ入力を受け取る `send --dry-run --explain` は、ローカル・SSH・ペアリング済み経路に対応し、テキストのみを出力します。`doctor --explain` は診断時点の状態を説明し、選択した対象の受信準備を判定するものではありません。`handoff status --explain` は保存済みの読み取り専用の根拠を説明します。JSON との組み合わせや、handoff SEND の correlation・ACK・observe・wait との組み合わせは拒否します。説明は既存の結果を再利用し、追加の検査・有効化・送信処理・受領確認の権限は生みません。既存の dry-run のバージョン検査は別です。ペアリング経路の追加情報は既存の検査で対応を確認し、許可リストと 8 KiB の上限を適用します。古い受信機では確認済みのネイティブ情報を維持し、不足する情報は unknown のままにします。プレビューは許可・対象の予約・ACK を与えません。終了コード 0 だけで未送信とは判断できず、unknown や想定外の送信処理も自動再送を許可しません。wake には引き続きユーザーの明示的な依頼が必要です。
 - [経路プリセット](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#route-presets)と別個の[受信者アドレス帳](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#recipient-addressbook-v130)は、macOS・Linux のローカル・SSH Claude・Codex のみを対象とします。項目の管理はユーザーの依頼に基づいて行います。`preset show` は保存済みの経路と revision を読み、`list --preset` は現在のセッションを検索します。実際のプリセット送信には `--to` と `--preset-revision` が必要で、replace/remove は `--expect-revision` を使います。値のハッシュである `dp1` は同じ名前・経路に戻すと同じ値になり、後の変更で展開済みの呼び出しが取り消されることはありません。アドレスの add/reselect 前には、`address resolve` の結果を観測 revision の `as1` とともに確認します。実際の送信には現在の `--address-revision`（`ab1`）と正確な正規対象を示す `--confirm-target` が必要です。reselect/remove は revision を検査し、add/reselect のたびに新しい binding ID を作ります。Claude は `tg1` を維持します。Codex の `aw1` は再検査される writer の観測値であり、世代の識別は未対応で、ストレージ・実行インスタンスの原子的な一貫性も保証しません。SSH は実際の選択接続で検証した鍵を関連付け、送信時に固定します。discover は明示的に選択した最大 16 件のアドレスを検査し、同一の経路・ホーム・鍵の条件をまとめ、一部の失敗も保持します。ネットワークスキャン・ブロードキャスト・自動再選択は追加しません。ラベルや revision は人を認証せず、権限や ACK の証明にもなりません。非公開ストレージ・ACL・マウントの検査で拒否されたら運用者の確認のために中止し、権限の修復や自動的な別経路への切り替えはしません。
@@ -100,7 +100,7 @@ Node Control の Better Auth/core 1.7.7 の変更は Python 配布物の外に�
 
 ## Python 1.4 MCP 利用手順
 
-以下のオプション MCP ツールと構造化 CLI プレビューは、[公開済みランタイム 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0)、ソース `476c67e636ef02cb93797dd2f42252dfe577625f` に対応しています。利用前に、選択した CLI のバージョン・ヘルプを確認し、MCP 呼び出しでは実行中のサーバーのパッケージ環境も確認してください。以前のバージョンの開発用ヘルプは、公開機能への対応を証明しません。基本 CLI の互換性下限は 0.9.1、受信側 `codexBin` の個別の下限は 1.0.1 のままです。この改訂は新しいオプション経路を案内するため、公開機能範囲の基準は 1.6.0 です。従来の 1.3.0・1.3.2 の機能要件とリンクは引き続き有効です。
+以下のオプション MCP ツールと構造化 CLI プレビューは、[公開済みランタイム 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0)、ソース `476c67e636ef02cb93797dd2f42252dfe577625f` に対応しています。利用前に、選択した CLI のバージョン・ヘルプを確認し、MCP 呼び出しでは実行中のサーバーのパッケージ環境も確認してください。以前のバージョンの開発用ヘルプは、公開機能への対応を証明しません。基本 CLI の互換性下限は 0.9.1、受信側 `codexBin` の個別の下限は 1.0.1 のままです。この改訂は新しいオプション経路を案内するため、公開機能範囲の基準は 1.7.0 です。従来の 1.3.0・1.3.2 の機能要件とリンクは引き続き有効です。
 
 ランタイムの公開で、別途管理されるこのスキルが公開・インストールされるわけではありません。記録されたソース・ハッシュを検証し、別途承認された公開済みスキルリリースのみ採用してください。スキルの PR・マージ・タグ・公開と、正確な公開済みスキルソースに基づく Python 互換コピーの更新は別々の操作です。
 
@@ -159,6 +159,20 @@ SDK 2 の Python 属性と camelCase の wire 別名は内部で調整します�
 
 [MCP ページ検索の仕様](https://github.com/abruption/session-peer/blob/v1.6.2/docs/mcp.md#bounded-session-listing-393)を参照してください。standalone の検証プログラムの起動時保護を適用するには、認証済みの 1.6.1 以降の `install.sh` アセットを使います。Control 1.6.2 の修正には、タグ付きソースと lockfile からの別途のサービスビルドとデプロイが必要です。[インストーラーのリリース](https://github.com/abruption/session-peer/releases/tag/v1.6.1) · [Control のリリース](https://github.com/abruption/session-peer/releases/tag/v1.6.2)
 
+## Python 1.6.3 の Windows 返信と Relay の提供状況
+
+Windows 上で Claude セッション間の直接ローカル送信を行う場合、送信者メタデータと返信が有効で、送信セッションの受信箱を検出できれば、Claude のネイティブ返信経路を提示できます。SSH 送信では送信側が作成した返信情報を保持します。宛先を確認し、完全な `Reply-To` URI を `send --to` に渡してください。別のホストから Windows の送信者に返信する際も URI を使います。PowerShell の `Reply:` コマンドは互換性のために表示されます。返信経路を省くには `--no-reply-to` を使用します。[1.6.3 リリース](https://github.com/abruption/session-peer/releases/tag/v1.6.3)を参照してください。
+
+Abruption のホスト型 Relay は 2026-11-27 に終了しました。Direct ペアリングと運用者が設定したセルフホスト Relay は引き続き利用できます。`--relay-login` を使う前に、対象の環境に互換性のある Control があることを確認してください。1.6.3 の Control 依存関係の更新には、タグ付きソースとロックファイルを使った個別のサービスビルドとデプロイが必要です。[終了のお知らせ](https://github.com/abruption/session-peer/issues/413)を参照してください。
+
+## Python 1.7 のローカル Codex ステアリング
+
+実行中の特定の Codex ターンに入力するようユーザーが明示的に依頼した場合に `steer` を使用します。通常の `send` は引き続き入力をキューに登録します。1.7.0 では Python 3.11 以降、選んだ CLI 環境の `session-peer[steering]` 追加パッケージ、起動済みのネイティブ Codex 0.174.0 App Server が必要です。両方の `steer` サブコマンドのヘルプを確認してください。Linux/macOS では非公開 Unix ソケット、Windows ではケイパビリティトークンで認証する IPv4 ループバック接続を使います。Windows のサーバートークンは非公開にしてください。
+
+正確な `codex:UUID` と、信頼できる Codex 実行ファイルおよび想定するホームの絶対パスを指定して `steer inspect` を行います。取得した `targetToken` は 60 秒以内に `steer submit --target-token` に渡し、対象、接続先、実行ファイル、ホームは引き続き同じものを使います。トークンは再利用可能で、重複送信を防ぐ機能はありません。ドライランでは接続とメタデータを確認し、入力は送信しません。承認済みの送信には最大 64 KiB の UTF-8 メッセージを一つ指定します。Linux/macOS では `--stdin`、対応する全プラットフォームでは `--message-file` を使用できます。
+
+`--json` で `status` と `submitted` を確認してください。`accepted` は App Server が観測したターンへの送信を受理したことを示します。ゼロ以外の終了コードだけでは、送信されていないとは判断できません。メッセージの消費、ACK、作業完了は別々に確認してください。`unknown` では元の試行と結果を保持し、自動で再試行したり `send` に切り替えたりしないでください。コマンド例と Windows のトークン設定は [CLI リファレンス](https://github.com/abruption/session-peer/blob/v1.7.0/docs/cli-reference.md#local-codex-steering)を参照してください。
+
 ## スキルのインストール
 
 ```bash
@@ -184,11 +198,11 @@ npx -y skills@latest update session-peer --global --yes
 
 update コマンドはインストール時に記録されたソース ref を確認します。タグで固定している場合、最新との表示はそのタグの内容が変わっていないという意味であり、GitHub の最新リリースへ移る意味ではありません。`skills@latest` が選ぶのはスキルではなく Skills CLI のバージョンです。新しい公開スキルを採用するには、既存の管理ツール・エージェント・コピー/リンク方式を維持して、承認された新しいタグを明示的に再追加します。lock ファイルを直接編集したり、開発 `main` に切り替えたりして固定を迂回しないでください。[Skills CLI の固定 ref 更新実装](https://github.com/vercel-labs/skills/blob/e781cb4d07433dfe1d19e924ed45cc61738c55ec/src/update.ts#L701)を参照してください。
 
-特定のリリースに固定して導入する場合は、そのタグを使用します（例: `v0.6.0`）。
+特定のリリースに固定して導入する場合は、公開済みのスキルタグを使用します。以下のコマンドは `v0.7.0` の公開後に使用できます。
 
 ```bash
 npx -y skills@latest add \
-  https://github.com/abruption/session-peer-skill/tree/v0.6.0/session-peer \
+  https://github.com/abruption/session-peer-skill/tree/v0.7.0/session-peer \
   --skill session-peer --global \
   --agent claude-code --agent codex --agent antigravity \
   --copy --yes
@@ -208,7 +222,7 @@ npx -y skills@latest add \
 
 ## Codex の返信待ち
 
-Codex はキューでメッセージを受け取り、進行中のターンが終わってから読み込みます。そのためスキルは、作業中の Codex セッションから返信がないことを正常な状態として扱い、依頼の再送や返信の催促をしません。次の手順が返信に依存する場合、エージェントは返信と再開手順を対応付ける相関トークン（correlation token）を記録し、ターンを終了して作業を一時停止します。一致する返信を受け取ったら、記録した手順から再開します。Codex の送信側も自身のキューで返信を受け取るため、別の作業を続けると返信の受信が遅れます。
+通常の `send` で Codex に送った入力は、進行中のターンが終わるまでキューで待機します。そのためスキルは、作業中の Codex セッションから返信がないことを正常な状態として扱い、依頼の再送や返信の催促をしません。次の手順が返信に依存する場合、エージェントは返信と再開手順を対応付ける相関トークン（correlation token）を記録し、ターンを終了して作業を一時停止します。一致する返信を受け取ったら、記録した手順から再開します。Codex の送信側も自身のキューで返信を受け取るため、別の作業を続けると返信の受信が遅れます。
 
 ## 正式な配布元
 

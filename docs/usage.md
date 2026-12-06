@@ -15,7 +15,7 @@ See the [session-peer installation options](https://github.com/abruption/session
 
 The skill documents basic commands shared by session-peer 0.9.1 and newer. `--allow-inactive-codex-home` and `--relay-login` require session-peer 1.0.0 or newer. macOS/Linux receiver policy `codexBin` and Relay diagnostics correlated by `attemptId` require session-peer 1.0.1 or newer. The optional paired-device transport requires the `session-peer[relay]` extra (Unix, Python 3.11+).
 
-The published Python CLI coverage reference is session-peer 1.6.0.
+The published Python CLI coverage reference is session-peer 1.7.0.
 
 ## Existing Relay runtime and paired discovery
 
@@ -59,7 +59,7 @@ The separate [experimental handoff workflow](https://github.com/abruption/sessio
 
 ## Python 1.3 workflows
 
-The following optional workflows require Python runtime 1.3.0 or newer. The basic CLI compatibility floor remains 0.9.1, and the published CLI coverage reference is 1.6.0. Check the resolved runtime version and affirmative command help, along with each feature's platform and permission requirements. Receiver `codexBin` retains its independent 1.0.1 floor. Experimental handoff is excluded from the command coverage represented by `runtime-min-version` and `runtime-full-version`. See the [published runtime release](https://github.com/abruption/session-peer/releases/tag/v1.3.0).
+The following optional workflows require Python runtime 1.3.0 or newer. The basic CLI compatibility floor remains 0.9.1, and the published CLI coverage reference is 1.7.0. Check the resolved runtime version and affirmative command help, along with each feature's platform and permission requirements. Receiver `codexBin` retains its independent 1.0.1 floor. Experimental handoff is excluded from the command coverage represented by `runtime-min-version` and `runtime-full-version`. See the [published runtime release](https://github.com/abruption/session-peer/releases/tag/v1.3.0).
 
 - [Explanation](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#delivery-explanation): text-only `send --dry-run --explain` covers local, SSH and paired routes with normal message input. `doctor --explain` describes a diagnostic snapshot, not a selected target's readiness; `handoff status --explain` describes stored read-only evidence. JSON combinations and handoff SEND correlation/ACK/observe/wait combinations are refused. Explanations reuse existing results without extra probes, activation, submission or receipt authority; existing dry-run version checks are separate. Paired context is negotiated by the existing probe, allowlisted and bounded to 8 KiB; older receivers retain known native facts and leave missing context unknown. A preview grants no permission, reserves no target and provides no ACK evidence. Exit zero alone does not prove non-submission; unknown or unexpected submission never permits automatic resend. Wake still requires an explicit user request.
 - [Route presets](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#route-presets) and the separate [recipient addressbook](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#recipient-addressbook-v130) support macOS/Linux local/SSH Claude/Codex only. Manage entries only on user request. `preset show` reads stored route/revision data; `list --preset` discovers current sessions. Actual preset send requires `--to` and `--preset-revision`; replace/remove use `--expect-revision`. The `dp1` value hash repeats when identical name/route values are restored, and later changes do not cancel an already expanded invocation. For addresses, review `address resolve` before add/reselect, using its `as1` observation revision; actual send requires current `--address-revision` (`ab1`) and exact canonical `--confirm-target`. Reselect/remove use revision checks, and each add/reselect creates a new binding ID. Claude retains `tg1`; Codex `aw1` is a rechecked writer observation, with generation unsupported and no atomic storage/incarnation guarantee. SSH binds the verified key from the actual selection connection and pins it for send. Discover inspects at most 16 explicitly selected addresses, groups identical route/home/key contexts and preserves partial failures; it adds no network scan, broadcast or automatic reselection. Labels/revisions do not authenticate people, grant permission or prove ACK. Stop for operator review on private-storage/ACL/mount refusals; do not repair permissions or fall back automatically.
@@ -100,7 +100,7 @@ Node Control's Better Auth/core 1.7.7 changes are outside Python artifacts and r
 
 ## Python 1.4 MCP workflows
 
-The following optional MCP tools and structured CLI preview are supported by [published runtime 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0), source `476c67e636ef02cb93797dd2f42252dfe577625f`. Check the selected CLI's version/help and, for MCP calls, the running server's package environment; development help from an older version is not proof of published feature support. Basic CLI compatibility stays 0.9.1, and receiver `codexBin` retains its separate 1.0.1 floor. The published coverage reference is 1.6.0 because this skill revision guides the new optional paths. Historical 1.3.0 and 1.3.2 feature requirements and links remain valid.
+The following optional MCP tools and structured CLI preview are supported by [published runtime 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0), source `476c67e636ef02cb93797dd2f42252dfe577625f`. Check the selected CLI's version/help and, for MCP calls, the running server's package environment; development help from an older version is not proof of published feature support. Basic CLI compatibility stays 0.9.1, and receiver `codexBin` retains its separate 1.0.1 floor. The published coverage reference is 1.7.0 because this skill revision guides the new optional paths. Historical 1.3.0 and 1.3.2 feature requirements and links remain valid.
 
 Runtime publication does not publish or install this independently managed skill. Adopt only a separately approved published skill release after verifying its recorded source/hash. Skill PR/merge/tag/release and a Python compatibility snapshot from the exact published skill source remain separate actions.
 
@@ -159,6 +159,20 @@ Pass `nextCursor` back as `cursor` with exactly the same destination, agent, ina
 
 See the [MCP paging contract](https://github.com/abruption/session-peer/blob/v1.6.2/docs/mcp.md#bounded-session-listing-393). Use the authenticated 1.6.1 or newer `install.sh` asset for the standalone verifier startup hardening. The 1.6.2 Control hotfix requires a separate service build and deployment from the tagged source and lockfile. [Installer release](https://github.com/abruption/session-peer/releases/tag/v1.6.1) · [Control release](https://github.com/abruption/session-peer/releases/tag/v1.6.2)
 
+## Python 1.6.3 Windows replies and Relay availability
+
+A direct local Windows send between Claude sessions can advertise a native reply route when sender metadata and replies are enabled and the sender has a detected inbox. SSH preserves the sender-built reply information. Verify the destination and pass the full `Reply-To` URI to `send --to`. For cross-host replies to a Windows sender, use the URI. The PowerShell `Reply:` command is compatibility output. Use `--no-reply-to` to suppress reply routes. See the [1.6.3 release](https://github.com/abruption/session-peer/releases/tag/v1.6.3).
+
+Abruption retired its hosted Relay on 2026-11-27. Direct pairing and operator-configured self-hosted Relay remain available. Check that your deployment provides compatible Control before using `--relay-login`. The 1.6.3 Control dependency updates require a separate service build and deployment from the tagged source and lockfile. See the [retirement notice](https://github.com/abruption/session-peer/issues/413).
+
+## Python 1.7 local Codex steering
+
+Use `steer` for an explicit request to provide input to a specific active Codex turn. Ordinary `send` still queues its input. The 1.7.0 release requires Python 3.11+, the `session-peer[steering]` extra in the selected CLI environment, and an already-running native Codex 0.174.0 App Server. Check both `steer` subcommands' help. Linux/macOS use a private Unix socket. Windows uses a capability-token-authenticated IPv4 loopback connection. Keep the Windows server token private.
+
+Start with `steer inspect`, using the exact `codex:UUID` and absolute paths to the trusted Codex binary and expected home. Reuse the same target, endpoint, binary and home with the returned `targetToken` for `steer submit --target-token` within 60 seconds. The token can be reused and provides no deduplication. Dry-run checks the connection and metadata without sending input. For an authorized submit, provide one UTF-8 message up to 64 KiB via `--stdin` on Linux/macOS or `--message-file` on any supported platform.
+
+Use `--json` to check `status` and `submitted`. `accepted` confirms App Server acceptance for the observed turn. A nonzero exit alone cannot establish that no input was submitted. Confirm consumption, ACK or completion separately. Preserve an `unknown` result and the original attempt without automatically retrying or falling back to `send`. See the [CLI reference](https://github.com/abruption/session-peer/blob/v1.7.0/docs/cli-reference.md#local-codex-steering) for command examples and the Windows token setup.
+
 ## Install the skill
 
 ```bash
@@ -184,11 +198,11 @@ npx -y skills@latest update session-peer --global --yes
 
 The update command checks the source ref recorded at installation. If it is pinned to a tag, a report that the skill is up to date means that tag's content is unchanged; it does not move to GitHub's latest release. `skills@latest` selects the Skills CLI version, not the skill version. To adopt a later published skill, explicitly re-add the new approved tag using the existing manager, agents and copy/link mode. Do not manually edit lock files or switch to development `main` as a workaround. See the [Skills CLI pinned-ref update implementation](https://github.com/vercel-labs/skills/blob/e781cb4d07433dfe1d19e924ed45cc61738c55ec/src/update.ts#L701).
 
-To pin a release exactly, install its tag, for example `v0.6.0`:
+Use the tag of a published skill release for a pinned install. The command below applies once `v0.7.0` is published.
 
 ```bash
 npx -y skills@latest add \
-  https://github.com/abruption/session-peer-skill/tree/v0.6.0/session-peer \
+  https://github.com/abruption/session-peer-skill/tree/v0.7.0/session-peer \
   --skill session-peer --global \
   --agent claude-code --agent codex --agent antigravity \
   --copy --yes
@@ -208,7 +222,7 @@ Tools may read these values to report an outdated skill or runtime. Runtime 1.0.
 
 ## Waiting for Codex replies
 
-Codex receives messages through a queue and reads them only after its current turn ends. The skill therefore treats a missing reply from a busy Codex session as normal: it does not resend the request or ask again for a reply. When the next step depends on the reply, the agent records a correlation token and the step to resume from, pauses by ending its turn, and resumes once the matching reply arrives. A Codex sender receives that reply through its own queue, so continuing other work delays it.
+Ordinary `send` to Codex queues input for after the current turn ends. The skill therefore treats a missing reply from a busy Codex session as normal: it does not resend the request or ask again for a reply. When the next step depends on the reply, the agent records a correlation token and the step to resume from, pauses by ending its turn, and resumes once the matching reply arrives. A Codex sender receives that reply through its own queue, so continuing other work delays it.
 
 ## Source of truth
 
