@@ -19,11 +19,14 @@ Published [runtime 0.4.0](https://github.com/abruption/session-peer-ts/releases/
 | Public `0.3.3` / `0.3.4` | compatible | compatible | incompatible | incompatible |
 | Public `0.3.5` / `0.3.6` | compatible | compatible | compatible | incompatible |
 | Public `0.4.0` | compatible | compatible | compatible | compatible |
-| Unknown/future runtime or profile | No inferred acceptance | No inferred acceptance | No inferred acceptance | No inferred acceptance |
+| Public [`0.7.0`](https://github.com/abruption/session-peer-ts/releases/tag/v0.7.0) | compatible | compatible | compatible | compatible |
+| Unlisted runtime or profile | No inferred acceptance | No inferred acceptance | No inferred acceptance | No inferred acceptance |
 
-These are finite reviewed rows, not a SemVer range. Healthy protected fields, root name and bounded readable/stable input remain prerequisites. Skill `0.3.0` metadata and the accepted row do not prove publication of any particular skill bytes. Verify a separately approved `session-peer-ts-v0.3.0` release, its peeled source commit and canonical SHA-256 through the [release catalog](https://github.com/abruption/session-peer-skill/releases), or stop. Never substitute a Draft/PR head or guessed installation pin. See [setup](typescript.md#install-update-and-remove-the-skill).
+The 0.7.0 row accepts exactly the four profiles shown above. See the [release record](https://github.com/abruption/session-peer-ts/releases/tag/v0.7.0), [guard source](https://github.com/abruption/session-peer-ts/blob/068edf31359d2b1688bceb3aa8a9da0ee452e1b7/src/skill-metadata.ts), and [metadata fixtures](https://github.com/abruption/session-peer-ts/blob/068edf31359d2b1688bceb3aa8a9da0ee452e1b7/test/skill-metadata.test.ts). The published npm tarball SHA-256 is `fcfa7f48ffeb6823f2fdc659be970e0092d9ab6991120be9c949bf3a25a8b9a9`. The release record links [publication run 45153774472](https://github.com/abruption/session-peer-ts/actions/runs/45153774472). On 2026-12-11, the downloaded archive SHA-256 matched the release record, and its SHA-512 SRI matched npm registry metadata. These checks covered archive integrity.
 
-The [published guard](https://github.com/abruption/session-peer-ts/blob/dde3923efe116f87f38b1639b29b889d2b832e44/src/skill-metadata.ts) and [fixtures](https://github.com/abruption/session-peer-ts/blob/dde3923efe116f87f38b1639b29b889d2b832e44/test/skill-metadata.test.ts) are fixed source evidence. A historical complete candidate fixture is not proof of a later canonical file's exact bytes. Any changed complete skill requires its own exact hash/content review. `metadata_only` remains structural inspection, not provenance/content authentication, feature permission, delivery or ACK.
+The matrix covers the exact listed runtime/profile pairs. Healthy protected fields, root name and bounded readable/stable input remain prerequisites. The 0.7.0 row describes doctor metadata acceptance. Skill `0.3.0` has a feature coverage reference of `0.4.0`. Verify a separately approved `session-peer-ts-v0.3.0` release, its peeled source commit and canonical SHA-256 through the [release catalog](https://github.com/abruption/session-peer-skill/releases), or stop. Never substitute a Draft/PR head or guessed installation pin. See [setup](typescript.md#install-update-and-remove-the-skill).
+
+The [published 0.4.0 guard](https://github.com/abruption/session-peer-ts/blob/dde3923efe116f87f38b1639b29b889d2b832e44/src/skill-metadata.ts) and [0.4.0 fixtures](https://github.com/abruption/session-peer-ts/blob/dde3923efe116f87f38b1639b29b889d2b832e44/test/skill-metadata.test.ts) are fixed source evidence. A historical complete candidate fixture is not proof of a later canonical file's exact bytes. Any changed complete skill requires its own exact hash/content review. `metadata_only` remains structural inspection, not provenance/content authentication, feature permission, delivery or ACK.
 
 ## Historical publication records — 2026-10-09 / 2026-10-13
 
@@ -37,7 +40,7 @@ The Python skill, TS skill, skill release tags, and npm runtime have independent
 
 ## Historical profiles and finite doctor support
 
-The following sections retain the earlier 0.3.3–0.3.5 review and release records; the current finite matrix above includes 0.3.6 and 0.4.0.
+The following sections retain the earlier 0.3.3–0.3.5 review and release records.
 
 
 | Profile | Skill version | Implementation | CLI minimum | Full coverage reference | Policy |
