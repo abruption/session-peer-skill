@@ -15,7 +15,7 @@ uv、pip、POSIX 向けスタンドアロンインストーラー、およびネ
 
 このスキルでは、session-peer 0.9.1 以降で共通して使える基本コマンドを案内します。`--allow-inactive-codex-home` と `--relay-login` は session-peer 1.0.0 以降でのみ使用できます。macOS/Linux の受信側ポリシーで使う `codexBin` と、`attemptId` で接続試行を関連付けた Relay 診断には session-peer 1.0.1 以降が必要です。オプションのペアリング済みデバイス転送には `session-peer[relay]` extra（Unix、Python 3.11 以降）が必要です。
 
-公開 Python CLI の機能範囲の基準は session-peer 1.7.0 です。
+公開 Python CLI の機能範囲の基準は session-peer 1.7.2 です。
 
 ## 既存の Relay ランタイムの選択とペアリング済み機器の検索
 
@@ -59,7 +59,7 @@ Python 1.1.0 以降では、外部メッセージ本文のすべての行を引�
 
 ## Python 1.3 の利用手順
 
-以下のオプション手順には Python ランタイム 1.3.0 以降が必要です。基本 CLI の互換性下限は 0.9.1、公開 CLI の機能範囲の基準は 1.7.0 です。実際に選択されたランタイムのバージョンとコマンドのヘルプで対応を確認し、各機能のプラットフォームと権限の要件も確認します。受信機の `codexBin` 固有の最低バージョン 1.0.1 は維持します。実験的 handoff は `runtime-min-version` と `runtime-full-version` が示すコマンドの対応範囲に含めません。[公開済みランタイムのリリース](https://github.com/abruption/session-peer/releases/tag/v1.3.0)を参照してください。
+以下のオプション手順には Python ランタイム 1.3.0 以降が必要です。基本 CLI の互換性下限は 0.9.1、公開 CLI の機能範囲の基準は 1.7.2 です。実際に選択されたランタイムのバージョンとコマンドのヘルプで対応を確認し、各機能のプラットフォームと権限の要件も確認します。受信機の `codexBin` 固有の最低バージョン 1.0.1 は維持します。実験的 handoff は `runtime-min-version` と `runtime-full-version` が示すコマンドの対応範囲に含めません。[公開済みランタイムのリリース](https://github.com/abruption/session-peer/releases/tag/v1.3.0)を参照してください。
 
 - [送信説明](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#delivery-explanation)：通常のメッセージ入力を受け取る `send --dry-run --explain` は、ローカル・SSH・ペアリング済み経路に対応し、テキストのみを出力します。`doctor --explain` は診断時点の状態を説明し、選択した対象の受信準備を判定するものではありません。`handoff status --explain` は保存済みの読み取り専用の根拠を説明します。JSON との組み合わせや、handoff SEND の correlation・ACK・observe・wait との組み合わせは拒否します。説明は既存の結果を再利用し、追加の検査・有効化・送信処理・受領確認の権限は生みません。既存の dry-run のバージョン検査は別です。ペアリング経路の追加情報は既存の検査で対応を確認し、許可リストと 8 KiB の上限を適用します。古い受信機では確認済みのネイティブ情報を維持し、不足する情報は unknown のままにします。プレビューは許可・対象の予約・ACK を与えません。終了コード 0 だけで未送信とは判断できず、unknown や想定外の送信処理も自動再送を許可しません。wake には引き続きユーザーの明示的な依頼が必要です。
 - [経路プリセット](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#route-presets)と別個の[受信者アドレス帳](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#recipient-addressbook-v130)は、macOS・Linux のローカル・SSH Claude・Codex のみを対象とします。項目の管理はユーザーの依頼に基づいて行います。`preset show` は保存済みの経路と revision を読み、`list --preset` は現在のセッションを検索します。実際のプリセット送信には `--to` と `--preset-revision` が必要で、replace/remove は `--expect-revision` を使います。値のハッシュである `dp1` は同じ名前・経路に戻すと同じ値になり、後の変更で展開済みの呼び出しが取り消されることはありません。アドレスの add/reselect 前には、`address resolve` の結果を観測 revision の `as1` とともに確認します。実際の送信には現在の `--address-revision`（`ab1`）と正確な正規対象を示す `--confirm-target` が必要です。reselect/remove は revision を検査し、add/reselect のたびに新しい binding ID を作ります。Claude は `tg1` を維持します。Codex の `aw1` は再検査される writer の観測値であり、世代の識別は未対応で、ストレージ・実行インスタンスの原子的な一貫性も保証しません。SSH は実際の選択接続で検証した鍵を関連付け、送信時に固定します。discover は明示的に選択した最大 16 件のアドレスを検査し、同一の経路・ホーム・鍵の条件をまとめ、一部の失敗も保持します。ネットワークスキャン・ブロードキャスト・自動再選択は追加しません。ラベルや revision は人を認証せず、権限や ACK の証明にもなりません。非公開ストレージ・ACL・マウントの検査で拒否されたら運用者の確認のために中止し、権限の修復や自動的な別経路への切り替えはしません。
@@ -100,7 +100,7 @@ Node Control の Better Auth/core 1.7.7 の変更は Python 配布物の外に�
 
 ## Python 1.4 MCP 利用手順
 
-以下のオプション MCP ツールと構造化 CLI プレビューは、[公開済みランタイム 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0)、ソース `476c67e636ef02cb93797dd2f42252dfe577625f` に対応しています。利用前に、選択した CLI のバージョン・ヘルプを確認し、MCP 呼び出しでは実行中のサーバーのパッケージ環境も確認してください。以前のバージョンの開発用ヘルプは、公開機能への対応を証明しません。基本 CLI の互換性下限は 0.9.1、受信側 `codexBin` の個別の下限は 1.0.1 のままです。この改訂は新しいオプション経路を案内するため、公開機能範囲の基準は 1.7.0 です。従来の 1.3.0・1.3.2 の機能要件とリンクは引き続き有効です。
+以下のオプション MCP ツールと構造化 CLI プレビューは、[公開済みランタイム 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0)、ソース `476c67e636ef02cb93797dd2f42252dfe577625f` に対応しています。利用前に、選択した CLI のバージョン・ヘルプを確認し、MCP 呼び出しでは実行中のサーバーのパッケージ環境も確認してください。以前のバージョンの開発用ヘルプは、公開機能への対応を証明しません。基本 CLI の互換性下限は 0.9.1、受信側 `codexBin` の個別の下限は 1.0.1 のままです。この改訂は新しいオプション経路を案内するため、公開機能範囲の基準は 1.7.2 です。従来の 1.3.0・1.3.2 の機能要件とリンクは引き続き有効です。
 
 ランタイムの公開で、別途管理されるこのスキルが公開・インストールされるわけではありません。記録されたソース・ハッシュを検証し、別途承認された公開済みスキルリリースのみ採用してください。スキルの PR・マージ・タグ・公開と、正確な公開済みスキルソースに基づく Python 互換コピーの更新は別々の操作です。
 
@@ -141,7 +141,7 @@ SDK 2 を使うには、実行中の MCP サーバーのパッケージ環境に
 
 ランタイム 1.5.0 では既存のツール 6 個、プロジェクト結果 payload の `schemaVersion:1`、ポリシーバージョン 1/2、権限、ホスト承認、unknown・自動再試行禁止の動作は変わりません。SDK 2 でも subscriptions は無効で、subscription/listen、status、wait のインターフェースは追加されません。SDK major はポリシー schema やスキルバージョンとは別です。この保守プロファイルは新しい CLI・ツール経路を追加しないため、スキル 0.5.2 では full coverage を 1.4.0 に維持し、SDK 2 のランタイム 1.5.0 要件を別途示します。上記の 1.3.2 の SDK 制約と日付付き CI 件数は過去の事実であり、SDK 2 の受け入れ検証記録ではありません。
 
-SDK 2 の Python 属性と camelCase の wire 別名は内部で調整します。交渉されたプロトコルバージョン間で、SDK が生成する結果 envelope や capability フィールドのバイトが同一とは仮定しないでください。内部のプロジェクト結果 JSON は変わりません。サイズ制限のある metadata/preflight/diagnostic 結果の 64 KiB は上限であり、それ未満の全 payload を受け入れる保証ではありません。SDK 2 は legacy 接続でも新しいサーバー識別 metadata をサイズ計算に含めるため、SDK 1 が受け入れる上限付近の結果を保守的に拒否する場合があります。これを再試行の権限と解釈せず、拒否・unknown の根拠と既存の再送禁止ルールを維持します。成功した既存の legacy list/send payload 全体に新たなサイズ上限が加わるわけではありません。
+SDK 2 の Python 属性と camelCase の wire 別名は内部で調整します。交渉されたプロトコルバージョン間で、SDK が生成する結果 envelope や capability フィールドのバイトが同一とは仮定しないでください。内部のプロジェクト結果 JSON は変わりません。サイズ制限のある metadata/preflight/diagnostic 結果の 64 KiB は上限であり、それ未満の全 payload を受け入れる保証ではありません。SDK 2 は legacy 接続でも新しいサーバー識別 metadata をサイズ計算に含めるため、SDK 1 が受け入れる上限付近の結果を保守的に拒否する場合があります。これを再試行の権限と解釈せず、拒否・unknown の根拠と既存の再送禁止ルールを維持します。この節の 64 KiB の結果上限は、サイズ制限のある投影に適用されます。
 
 1.5.0 のソースは、SDK プロファイル 4 個（最小 1.30.0、最新の互換 1.x、最小 2.3.0、最新の互換 2.x）を macOS・Linux、Python 3.10/3.13/3.14 と組み合わせた CI セル 24 個を定義します。各バージョン・監査レポートとプロトコル fixture は別の根拠であり、このスキルで実行したテストではありません。全推移的依存をそれぞれの最小バージョンで試験したり、新しい native/SSH/ACK/live OAuth 動作を検証したりしたものでもありません。[検証範囲](https://github.com/abruption/session-peer/blob/v1.5.0/docs/mcp.md#validation)を参照してください。
 
@@ -172,6 +172,14 @@ Abruption のホスト型 Relay は 2026-11-27 に終了しました。Direct �
 正確な `codex:UUID` と、信頼できる Codex 実行ファイルおよび想定するホームの絶対パスを指定して `steer inspect` を行います。取得した `targetToken` は 60 秒以内に `steer submit --target-token` に渡し、対象、接続先、実行ファイル、ホームは引き続き同じものを使います。トークンは再利用可能で、重複送信を防ぐ機能はありません。ドライランでは接続とメタデータを確認し、入力は送信しません。承認済みの送信には最大 64 KiB の UTF-8 メッセージを一つ指定します。Linux/macOS では `--stdin`、対応する全プラットフォームでは `--message-file` を使用できます。
 
 `--json` で `status` と `submitted` を確認してください。`accepted` は App Server が観測したターンへの送信を受理したことを示します。ゼロ以外の終了コードだけでは、送信されていないとは判断できません。メッセージの消費、ACK、作業完了は別々に確認してください。`unknown` では元の試行と結果を保持し、自動で再試行したり `send` に切り替えたりしないでください。コマンド例と Windows のトークン設定は [CLI リファレンス](https://github.com/abruption/session-peer/blob/v1.7.0/docs/cli-reference.md#local-codex-steering)を参照してください。
+
+## Python 1.7.2 の MCP 出力とローカル Codex 検索の上限
+
+通常の MCP 呼び出しでは、稼働中のサーバーのバージョンを確認してください。1.7.2 では CLI 出力の取得上限は標準出力が 4 MiB、標準エラーが 64 KiB です。MCP のページやメタデータの結果上限とは別に適用されます。いずれかの上限を超えると、先頭部分が有効な JSON であっても、取得結果全体が `cli_output_limit` で拒否されます。送信時は元の試行を保持し、送信結果を未確定として報告してください。自動で再送したり経路を切り替えたりしないでください。[MCP リファレンス](https://github.com/abruption/session-peer/blob/v1.7.2/docs/mcp.md)を参照してください。
+
+ローカル Codex 検索の取得元の行数を明示的に制限するには、選んだ Python CLI が 1.7.2 以降で、`list --help` に `--codex-source-limit` があることを確認してください。`list --agent codex --codex-source-limit N` の N には 1〜20,000 の整数を指定します。このオプションはローカル専用です。終了コードが 0 でも、JSON の `discovery.codex.truncated` を確認してください。true のときは先頭の N 行が指定範囲です。末尾の追加行は上限超過を示すため、宛先の選択から除外してください。[CLI リファレンス](https://github.com/abruption/session-peer/blob/v1.7.2/docs/cli-reference.md#quick-start)を参照してください。
+
+1.7.2 の MCP サーバーはローカル Codex のページ検索で、要求されたページサイズとは別に、既存のスナップショット上限 20,000 行を取得元に適用します。行数超過は `collection_row_limit` で拒否され、出力取得の上限に先に達した場合は `collection_output_limit` で拒否されることがあります。どちらも新しいスナップショットやカーソルを生成しません。ページサイズを変えても取得元の上限は変わりません。承認済みの経路を維持し、拒否を報告してください。SSH では旧バージョンのリモート CLI との互換性のため、このオプションを渡しません。[MCP リファレンス](https://github.com/abruption/session-peer/blob/v1.7.2/docs/mcp.md)を参照してください。
 
 ## スキルのインストール
 

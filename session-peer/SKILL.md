@@ -5,7 +5,7 @@ allowed-tools: Bash, Read
 metadata:
   version: "0.7.0"
   runtime-min-version: "0.9.1"
-  runtime-full-version: "1.7.0"
+  runtime-full-version: "1.7.2"
 ---
 
 # Session messaging
@@ -33,7 +33,7 @@ exist only in 1.0.0 and newer; confirm them with `session-peer send --help`
 before use. For security fixes, recommend Python runtime 1.0.3 or newer;
 `runtime-min-version` and `runtime-full-version` describe CLI compatibility,
 not security currency.
-The published CLI coverage reference is session-peer 1.7.0.
+The published CLI coverage reference is session-peer 1.7.2.
 It excludes the separately identified experimental handoff workflow. If the command is missing, explain that installing the
 skill did not install the runtime and recommend one of the supported installation
 paths in the [repository README](https://github.com/abruption/session-peer#installation-options).
@@ -347,7 +347,7 @@ the other sources' sessions. This applies to local and SSH listing.
 
 ## Python 1.3 workflows
 
-The following optional workflows require Python runtime 1.3.0 or newer. The basic CLI compatibility floor remains 0.9.1, and the published CLI coverage reference is 1.7.0. Check the resolved runtime version and affirmative command help, along with each feature's platform and permission requirements. Receiver `codexBin` retains its independent 1.0.1 floor. Experimental handoff is excluded from the command coverage represented by `runtime-min-version` and `runtime-full-version`. See the [published runtime release](https://github.com/abruption/session-peer/releases/tag/v1.3.0).
+The following optional workflows require Python runtime 1.3.0 or newer. The basic CLI compatibility floor remains 0.9.1, and the published CLI coverage reference is 1.7.2. Check the resolved runtime version and affirmative command help, along with each feature's platform and permission requirements. Receiver `codexBin` retains its independent 1.0.1 floor. Experimental handoff is excluded from the command coverage represented by `runtime-min-version` and `runtime-full-version`. See the [published runtime release](https://github.com/abruption/session-peer/releases/tag/v1.3.0).
 
 - [Explanation](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#delivery-explanation): text-only `send --dry-run --explain` covers local, SSH and paired routes with normal message input. `doctor --explain` describes a diagnostic snapshot, not a selected target's readiness; `handoff status --explain` describes stored read-only evidence. JSON combinations and handoff SEND correlation/ACK/observe/wait combinations are refused. Explanations reuse existing results without extra probes, activation, submission or receipt authority; existing dry-run version checks are separate. Paired context is negotiated by the existing probe, allowlisted and bounded to 8 KiB; older receivers retain known native facts and leave missing context unknown. A preview grants no permission, reserves no target and provides no ACK evidence. Exit zero alone does not prove non-submission; unknown or unexpected submission never permits automatic resend. Wake still requires an explicit user request.
 - [Route presets](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#route-presets) and the separate [recipient addressbook](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#recipient-addressbook-v130) support macOS/Linux local/SSH Claude/Codex only. Manage entries only on user request. `preset show` reads stored route/revision data; `list --preset` discovers current sessions. Actual preset send requires `--to` and `--preset-revision`; replace/remove use `--expect-revision`. The `dp1` value hash repeats when identical name/route values are restored, and later changes do not cancel an already expanded invocation. For addresses, review `address resolve` before add/reselect, using its `as1` observation revision; actual send requires current `--address-revision` (`ab1`) and exact canonical `--confirm-target`. Reselect/remove use revision checks, and each add/reselect creates a new binding ID. Claude retains `tg1`; Codex `aw1` is a rechecked writer observation, with generation unsupported and no atomic storage/incarnation guarantee. SSH binds the verified key from the actual selection connection and pins it for send. Discover inspects at most 16 explicitly selected addresses, groups identical route/home/key contexts and preserves partial failures; it adds no network scan, broadcast or automatic reselection. Labels/revisions do not authenticate people, grant permission or prove ACK. Stop for operator review on private-storage/ACL/mount refusals; do not repair permissions or fall back automatically.
@@ -496,3 +496,29 @@ running server's supported version separately. Steering is a local CLI workflow.
 
 See the [steering CLI reference](https://github.com/abruption/session-peer/blob/v1.7.0/docs/cli-reference.md#local-codex-steering)
 and [published release verification](https://github.com/abruption/session-peer/releases/tag/v1.7.0).
+
+## Python 1.7.2 MCP output and local Codex listing limits
+
+- For ordinary MCP calls on runtime 1.7.2+, the running server caps CLI capture
+  at 4 MiB stdout and 64 KiB stderr. These budgets are separate from the MCP
+  metadata and page result budgets. Overflow returns `cli_output_limit` and
+  invalidates the entire capture, including a valid JSON prefix. For a send,
+  preserve the attempt and report submission as unknown. Do not automatically
+  resend or switch routes.
+- To bound a local Codex lookup, verify the selected CLI is 1.7.2+ and
+  `list --help` advertises `--codex-source-limit`. Use
+  `list --agent codex --codex-source-limit N` with an integer from 1 to 20,000.
+  Check `discovery.codex.truncated` in JSON even on exit 0. When true, treat the
+  first N rows as a bounded window and exclude the extra final row from target
+  selection. That row signals overflow. Check the usual discovery evidence
+  before selecting a target from the window.
+- For local Codex `list_sessions_page` collection, an MCP server on 1.7.2+
+  applies the existing 20,000-row snapshot ceiling at the source, separately
+  from page size. `collection_row_limit` reports excess rows, and
+  `collection_output_limit` can refuse the capture earlier. Both refusals
+  provide no new snapshot or cursor. Report the refusal and keep the approved
+  route. Reducing the page size does not reduce the source window. The MCP
+  server omits the source flag for SSH collection for remote CLI compatibility.
+
+See the [MCP reference](https://github.com/abruption/session-peer/blob/v1.7.2/docs/mcp.md)
+and [CLI reference](https://github.com/abruption/session-peer/blob/v1.7.2/docs/cli-reference.md#quick-start).
