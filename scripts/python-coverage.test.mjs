@@ -8,7 +8,7 @@ const text = (full = '1.3.0', codexBin = '1.0.1') =>
   `receiver policy \`codexBin\` requires\n session-peer ${codexBin} or newer`
 
 test('coverage can advance while the receiver feature floor stays at 1.0.1', () => {
-  for (const full of ['1.0.1', '1.3.0', '1.3.2', '1.4.0', '1.6.0', '1.7.0']) {
+  for (const full of ['1.0.1', '1.3.0', '1.3.2', '1.4.0', '1.6.0', '1.7.0', '1.7.2']) {
     assert.deepEqual(validatePythonCoverage(text(full), '0.9.1', full), [])
   }
 })
@@ -46,16 +46,17 @@ test('minimum comparison is numeric across major, minor and patch components', (
 })
 
 // These literal documentation claims are independent of the validator's parser.
-const currentFull = '1.7.0'
+const currentFull = '1.7.2'
+const steeringFull = '1.7.0'
 const lastFull = '1.6.0'
 const previousFull = '1.4.0'
 const earlierFull = '1.3.2'
 const legacyFull = '1.0.1'
 const claims = {
-  en: 'The published Python CLI coverage reference is session-peer 1.7.0.',
-  ko: '공개 Python CLI 기능 범위의 기준 버전은 session-peer 1.7.0입니다.',
-  ja: '公開 Python CLI の機能範囲の基準は session-peer 1.7.0 です。',
-  zh: '已发布 Python CLI 功能的覆盖基准为 session-peer 1.7.0。'
+  en: 'The published Python CLI coverage reference is session-peer 1.7.2.',
+  ko: '공개 Python CLI 기능 범위의 기준 버전은 session-peer 1.7.2입니다.',
+  ja: '公開 Python CLI の機能範囲の基準は session-peer 1.7.2 です。',
+  zh: '已发布 Python CLI 功能的覆盖基准为 session-peer 1.7.2。'
 }
 const documents = [
   ['README.md', 'en'], ['README.ko.md', 'ko'],
@@ -72,7 +73,7 @@ for (const [path, locale] of documents) {
     const claim = claims[locale]
     assert.ok(body.includes(claim), 'the actual document must contain its explicit coverage assertion')
     assert.deepEqual(validateLocalizedCoverage(path, body, currentFull), [])
-    for (const supported of [lastFull, previousFull, earlierFull, '1.3.0', legacyFull]) {
+    for (const supported of [steeringFull, lastFull, previousFull, earlierFull, '1.3.0', legacyFull]) {
       const rewritten = changedClaim(body, claim, supported)
       assert.deepEqual(validateLocalizedCoverage(path, rewritten, supported), [])
       if (path.startsWith('docs/')) {
@@ -90,13 +91,15 @@ for (const [path, locale] of documents) {
     const wrong = changedClaim(body, claim, legacyFull)
     const previous = changedClaim(body, claim, previousFull)
     const earlier = changedClaim(body, claim, earlierFull)
+    const last = changedClaim(body, claim, lastFull)
+    const steering = changedClaim(body, claim, steeringFull)
     const missing = body.replace(claim, '')
-    for (const mutation of [wrong, previous, earlier, changedClaim(body, claim, lastFull), missing]) {
+    for (const mutation of [wrong, previous, earlier, last, steering, missing]) {
       const withFeature = mutation + `\nAn independent feature requires session-peer ${currentFull}.\n`
       assert.ok(validateLocalizedCoverage(path, withFeature, currentFull).length > 0)
     }
     // Incidental feature references cannot replace the explicit coverage claim.
-    for (const incidentalFull of [lastFull, previousFull, earlierFull, '1.3.0', legacyFull]) {
+    for (const incidentalFull of [steeringFull, lastFull, previousFull, earlierFull, '1.3.0', legacyFull]) {
       for (const mutation of [body, missing]) {
         const withFeature = mutation + `\nAn independent feature requires session-peer ${incidentalFull}.\n`
         assert.ok(validateLocalizedCoverage(path, withFeature, incidentalFull).length > 0)

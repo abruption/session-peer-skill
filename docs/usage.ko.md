@@ -15,7 +15,7 @@ uv, pip, POSIX 환경의 독립 실행형(standalone) 설치 프로그램, Windo
 
 스킬은 session-peer 0.9.1 이상에서 공통으로 사용할 수 있는 기본 명령을 안내합니다. `--allow-inactive-codex-home`과 `--relay-login`은 session-peer 1.0.0 이상에서만 사용할 수 있습니다. macOS·Linux 수신기 정책의 `codexBin` 기능과 `attemptId`로 이벤트를 연결하는 Relay 진단에는 session-peer 1.0.1 이상이 필요합니다. 선택 기능인 페어링 기기 전송에는 `session-peer[relay]` extra(추가 설치 옵션, Unix·Python 3.11 이상)가 필요합니다.
 
-공개 Python CLI 기능 범위의 기준 버전은 session-peer 1.7.0입니다.
+공개 Python CLI 기능 범위의 기준 버전은 session-peer 1.7.2입니다.
 
 ## 기존 Relay 런타임 선택과 페어링 기기 검색
 
@@ -63,7 +63,7 @@ Python 1.1.0 이상은 외부 메시지 본문의 모든 줄을 인용하고 발
 
 ## Python 1.3 사용 절차
 
-아래 선택 절차에는 Python 런타임 1.3.0 이상이 필요합니다. 기본 CLI 호환성 하한은 0.9.1이며, 공개 CLI 기능 범위 기준은 1.7.0입니다. 실제 선택된 런타임 버전과 명령 도움말의 지원 여부를 확인하고, 각 기능의 플랫폼·권한 요구 사항도 확인합니다. 수신기 `codexBin`의 개별 최소 버전 1.0.1은 유지합니다. 실험적 handoff는 `runtime-min-version`과 `runtime-full-version`이 나타내는 명령 범위에서 제외합니다. [공개 런타임 릴리스](https://github.com/abruption/session-peer/releases/tag/v1.3.0)를 참고합니다.
+아래 선택 절차에는 Python 런타임 1.3.0 이상이 필요합니다. 기본 CLI 호환성 하한은 0.9.1이며, 공개 CLI 기능 범위 기준은 1.7.2입니다. 실제 선택된 런타임 버전과 명령 도움말의 지원 여부를 확인하고, 각 기능의 플랫폼·권한 요구 사항도 확인합니다. 수신기 `codexBin`의 개별 최소 버전 1.0.1은 유지합니다. 실험적 handoff는 `runtime-min-version`과 `runtime-full-version`이 나타내는 명령 범위에서 제외합니다. [공개 런타임 릴리스](https://github.com/abruption/session-peer/releases/tag/v1.3.0)를 참고합니다.
 
 - [전송 설명](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#delivery-explanation): 일반 메시지 입력을 받는 `send --dry-run --explain`은 로컬·SSH·페어링 경로를 지원하며 텍스트로만 출력합니다. `doctor --explain`은 진단 시점의 상태를 설명하며 특정 대상의 수신 준비를 판정하지 않습니다. `handoff status --explain`은 저장된 읽기 전용 근거를 설명합니다. JSON 조합과 handoff SEND의 correlation·ACK·observe·wait 조합은 거부됩니다. 설명은 기존 결과를 재사용하며 추가 검사·활성화·제출·수신 확인 권한을 만들지 않습니다. 기존 dry-run 버전 검사는 별개입니다. 페어링 경로의 추가 정보는 기존 검사로 지원 여부를 협의하고 허용 목록과 8 KiB 한도를 적용합니다. 이전 수신기에서는 확인된 네이티브 정보만 유지하고 없는 정보는 unknown으로 남깁니다. 미리보기는 권한·대상 예약·ACK를 부여하지 않습니다. 종료 코드 0만으로 미제출을 단정할 수 없으며, unknown이나 예기치 않은 제출도 자동 재전송을 허용하지 않습니다. wake에는 여전히 사용자의 명시적 요청이 필요합니다.
 - [경로 프리셋](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#route-presets)과 별도의 [수신자 주소록](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#recipient-addressbook-v130)은 macOS·Linux의 로컬·SSH Claude·Codex만 지원합니다. 항목 관리는 사용자 요청에 따라 수행합니다. `preset show`는 저장된 경로와 revision을 읽고, `list --preset`은 현재 세션을 검색합니다. 실제 프리셋 전송에는 `--to`와 `--preset-revision`이 필요하며 replace/remove는 `--expect-revision`을 사용합니다. 값의 해시인 `dp1`은 같은 이름·경로를 복원하면 같은 값이 되며, 이후 변경으로 이미 경로를 해석한 호출이 취소되지는 않습니다. 주소를 add/reselect하기 전에는 `address resolve` 결과와 관측 revision인 `as1`을 검토합니다. 실제 전송에는 현재 `--address-revision`(`ab1`)과 정확한 정규 대상인 `--confirm-target`이 필요합니다. reselect/remove는 revision을 검사하고, add/reselect할 때마다 새 binding ID를 만듭니다. Claude는 `tg1`을 유지합니다. Codex의 `aw1`은 다시 검사하는 writer 관측값이며, 세대 구분은 지원하지 않고 저장소·실행 인스턴스의 원자적 일관성도 보증하지 않습니다. SSH는 실제 선택 연결에서 검증한 키를 연결 정보에 저장하고 전송 시 고정합니다. discover는 명시적으로 선택한 주소를 최대 16개 검사하며, 같은 경로·홈·키 조건을 묶고 일부 실패도 보존합니다. 네트워크 스캔·브로드캐스트·자동 재선택은 추가하지 않습니다. 이름표와 revision은 사람을 인증하거나 권한·ACK를 증명하지 않습니다. 비공개 저장소·ACL·마운트 검사에서 거부되면 운영자 검토를 위해 중단하고, 권한을 복구하거나 다른 경로로 자동 대체하지 않습니다.
@@ -104,7 +104,7 @@ Node Control의 Better Auth/core 1.7.7 변경은 Python 배포물 밖에 있으�
 
 ## Python 1.4 MCP 사용 절차
 
-아래 선택 MCP 도구와 구조화된 CLI 미리보기는 [공개 런타임 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0), 소스 `476c67e636ef02cb93797dd2f42252dfe577625f`에서 지원합니다. 사용 전에 선택한 CLI의 버전·도움말을 확인하고, MCP를 호출할 때는 실행 중인 서버의 패키지 환경도 확인합니다. 이전 버전의 개발 도움말은 공개 기능 지원의 증거가 아닙니다. 기본 CLI 호환성 하한은 0.9.1이며 수신기 `codexBin`의 개별 하한 1.0.1은 유지합니다. 이 개정판은 새 선택 경로를 안내하므로 공개 기능 범위 기준은 1.7.0입니다. 기존 1.3.0·1.3.2의 기능 요구 버전과 링크는 여전히 유효합니다.
+아래 선택 MCP 도구와 구조화된 CLI 미리보기는 [공개 런타임 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0), 소스 `476c67e636ef02cb93797dd2f42252dfe577625f`에서 지원합니다. 사용 전에 선택한 CLI의 버전·도움말을 확인하고, MCP를 호출할 때는 실행 중인 서버의 패키지 환경도 확인합니다. 이전 버전의 개발 도움말은 공개 기능 지원의 증거가 아닙니다. 기본 CLI 호환성 하한은 0.9.1이며 수신기 `codexBin`의 개별 하한 1.0.1은 유지합니다. 이 개정판은 새 선택 경로를 안내하므로 공개 기능 범위 기준은 1.7.2입니다. 기존 1.3.0·1.3.2의 기능 요구 버전과 링크는 여전히 유효합니다.
 
 런타임 공개가 별도로 관리되는 이 스킬을 발행하거나 설치하지는 않습니다. 기록된 소스·해시를 검증한 뒤 별도로 승인된 공개 스킬 릴리스만 채택합니다. 스킬의 PR·병합·태그·발행과 정확한 공개 스킬 소스에 따른 Python 호환 사본 갱신은 별개 작업입니다.
 
@@ -145,7 +145,7 @@ SDK 2를 사용하려면 실제 실행 중인 MCP 서버의 패키지 환경에 
 
 런타임 1.5.0에서는 기존 도구 6개, 프로젝트 결과 payload의 `schemaVersion:1`, 정책 버전 1/2, 권한, 호스트 승인과 unknown·자동 재시도 금지 동작은 그대로입니다. SDK 2에서도 subscriptions는 비활성화하며 subscription/listen, status, wait 인터페이스가 추가되지 않습니다. SDK major는 정책 schema나 스킬 버전과 별개입니다. 이 유지보수 프로필은 새 CLI·도구 경로를 추가하지 않으므로 스킬 0.5.2에서는 full coverage를 1.4.0으로 유지했고, SDK 2의 런타임 1.5.0 요구 조건을 따로 둡니다. 위의 1.3.2 SDK 제약과 날짜가 있는 CI 수치는 역사적 사실이며 SDK 2 수용 검증 기록이 아닙니다.
 
-SDK 2의 Python 속성과 camelCase wire 별칭은 내부에서 맞춥니다. 협상한 프로토콜 버전마다 SDK가 생성하는 결과 envelope나 capability 필드의 바이트가 같다고 가정하지 마세요. 내부 프로젝트 결과 JSON은 바뀌지 않습니다. 크기 제한이 있는 metadata/preflight/diagnostic 결과에서 64 KiB는 상한이며, 그보다 작은 모든 payload의 수용을 보장하지 않습니다. SDK 2는 legacy 연결에서도 최신 서버 신원 metadata를 크기 계산에 포함하므로 SDK 1이 수용하는 경계 부근 결과를 보수적으로 거부할 수 있습니다. 이를 재시도 권한으로 해석하지 말고 거부·unknown 근거와 기존 재전송 금지 규칙을 유지합니다. 기존의 성공한 legacy list/send payload 전체에 새 크기 제한이 생기는 것은 아닙니다.
+SDK 2의 Python 속성과 camelCase wire 별칭은 내부에서 맞춥니다. 협상한 프로토콜 버전마다 SDK가 생성하는 결과 envelope나 capability 필드의 바이트가 같다고 가정하지 마세요. 내부 프로젝트 결과 JSON은 바뀌지 않습니다. 크기 제한이 있는 metadata/preflight/diagnostic 결과에서 64 KiB는 상한이며, 그보다 작은 모든 payload의 수용을 보장하지 않습니다. SDK 2는 legacy 연결에서도 최신 서버 신원 metadata를 크기 계산에 포함하므로 SDK 1이 수용하는 경계 부근 결과를 보수적으로 거부할 수 있습니다. 이를 재시도 권한으로 해석하지 말고 거부·unknown 근거와 기존 재전송 금지 규칙을 유지합니다.
 
 1.5.0 소스는 SDK 프로필 4개(최소 1.30.0, 최신 호환 1.x, 최소 2.3.0, 최신 호환 2.x)를 macOS·Linux와 Python 3.10/3.13/3.14에 조합한 CI 셀 24개를 정의합니다. 각 버전·감사 보고서와 프로토콜 fixture는 별도의 근거이며 이 스킬에서 실행한 테스트가 아닙니다. 모든 전이 의존성을 각각의 최소 버전으로 검사하거나 새 native/SSH/ACK/live OAuth 동작을 검증한 것도 아닙니다. [검증 범위](https://github.com/abruption/session-peer/blob/v1.5.0/docs/mcp.md#validation)를 참고합니다.
 
@@ -176,6 +176,14 @@ Abruption의 호스팅 Relay는 2026-11-27에 종료됐습니다. Direct 페어�
 정확한 `codex:UUID`와 신뢰할 수 있는 Codex 실행 파일 및 예상 Codex 홈의 절대 경로를 지정해 `steer inspect`를 실행합니다. 대상, 엔드포인트, 실행 파일과 홈을 그대로 유지하고 반환된 `targetToken`을 60초 안에 `steer submit --target-token`에 전달합니다. 토큰은 재사용할 수 있으며 중복 제출을 막지 않습니다. Dry-run은 연결과 메타데이터를 검사하며 입력을 보내지 않습니다. 승인된 제출에는 최대 64 KiB의 UTF-8 메시지 하나를 사용합니다. Linux/macOS에서는 `--stdin`, 지원되는 모든 플랫폼에서는 `--message-file`을 쓸 수 있습니다.
 
 `--json`으로 `status`와 `submitted`를 확인합니다. `accepted`는 관측한 턴에 대한 제출을 App Server가 수락했다는 뜻입니다. 종료 코드가 0이 아니라는 사실만으로는 미제출을 확인할 수 없습니다. 메시지 소비, ACK, 작업 완료는 별도 근거로 확인합니다. `unknown`이면 원래 시도와 결과를 보존하고 자동 재시도나 `send` 전환을 하지 않습니다. 명령 예시와 Windows 토큰 설정은 [CLI 레퍼런스](https://github.com/abruption/session-peer/blob/v1.7.0/docs/cli-reference.md#local-codex-steering)를 참고합니다.
+
+## Python 1.7.2 MCP 출력과 로컬 Codex 조회 한도
+
+일반 MCP 호출 전에 실행 중인 서버의 버전을 확인합니다. 1.7.2에서 MCP가 CLI 출력을 수집하는 한도는 stdout 4 MiB, stderr 64 KiB이며, MCP 페이지 및 메타데이터 결과 한도와는 별개입니다. 어느 한쪽이라도 초과하면 앞부분이 유효한 JSON이더라도 `cli_output_limit`으로 수집 결과 전체를 거부합니다. 전송 중 이 오류가 발생하면 원래 시도를 보존하고 제출 결과를 미확정으로 보고합니다. 자동 재전송이나 경로 전환을 하지 않습니다. [MCP 레퍼런스](https://github.com/abruption/session-peer/blob/v1.7.2/docs/mcp.md)를 참고합니다.
+
+로컬 Codex 조회의 원본 행 수를 제한하려면 선택한 Python CLI가 1.7.2 이상이고 `list --help`에 `--codex-source-limit`이 표시되는지 확인합니다. `list --agent codex --codex-source-limit N`에서 N은 1부터 20,000까지의 정수입니다. 이 옵션은 로컬에서만 사용할 수 있습니다. 종료 코드가 0이어도 JSON의 `discovery.codex.truncated`를 확인합니다. 값이 true이면 처음 N개 행이 요청한 범위에 속하며, 마지막 추가 행은 한도 초과 표식이므로 대상 선택에서 제외합니다. [CLI 레퍼런스](https://github.com/abruption/session-peer/blob/v1.7.2/docs/cli-reference.md#quick-start)를 참고합니다.
+
+1.7.2 MCP 서버는 로컬 Codex 페이지 조회에서 요청한 페이지 크기와 별개로 기존 스냅샷 한도인 20,000행을 원본 수집 단계부터 적용합니다. 행이 초과되면 `collection_row_limit`으로 거부하며 출력 수집 한도에 먼저 걸리면 `collection_output_limit`으로 거부할 수 있습니다. 두 경우 모두 새 스냅샷이나 커서를 만들지 않습니다. 페이지 크기를 바꿔도 원본 행 한도는 달라지지 않습니다. 승인된 경로를 유지하고 거부 결과를 보고합니다. SSH에서는 이전 원격 CLI와의 호환을 위해 이 옵션을 전달하지 않습니다. [MCP 레퍼런스](https://github.com/abruption/session-peer/blob/v1.7.2/docs/mcp.md)를 참고합니다.
 
 ## 스킬 설치
 

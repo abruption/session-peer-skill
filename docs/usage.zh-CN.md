@@ -15,7 +15,7 @@ uv、pip、POSIX 独立安装程序以及 Windows 原生环境的安装方式，
 
 本技能介绍的基本命令由 session-peer 0.9.1 及更高版本共同支持。`--allow-inactive-codex-home` 和 `--relay-login` 需要 session-peer 1.0.0 或更高版本。macOS/Linux 接收端策略中的 `codexBin`，以及使用 `attemptId` 关联连接尝试的 Relay 诊断，需要 session-peer 1.0.1 或更高版本。可选的配对设备传输需要 `session-peer[relay]` 附加依赖项（extra）（Unix、Python 3.11 或更高版本）。
 
-已发布 Python CLI 功能的覆盖基准为 session-peer 1.7.0。
+已发布 Python CLI 功能的覆盖基准为 session-peer 1.7.2。
 
 ## 选择现有 Relay 运行时并发现配对设备
 
@@ -57,7 +57,7 @@ Python 1.1.0 及更高版本会引用外部消息正文的每一行，并将有�
 
 ## Python 1.3 使用流程
 
-以下可选流程需要 Python 运行时 1.3.0 或更高版本。基本 CLI 兼容性下限仍为 0.9.1，已发布 CLI 功能的覆盖基准为 1.7.0。应检查实际选用的运行时版本及命令帮助中明确的支持信息，同时核对各功能的平台和权限要求。接收器 `codexBin` 的独立最低版本仍为 1.0.1。实验性 handoff 不属于 `runtime-min-version` 和 `runtime-full-version` 所表示的命令覆盖范围。请参阅[已发布的运行时版本](https://github.com/abruption/session-peer/releases/tag/v1.3.0)。
+以下可选流程需要 Python 运行时 1.3.0 或更高版本。基本 CLI 兼容性下限仍为 0.9.1，已发布 CLI 功能的覆盖基准为 1.7.2。应检查实际选用的运行时版本及命令帮助中明确的支持信息，同时核对各功能的平台和权限要求。接收器 `codexBin` 的独立最低版本仍为 1.0.1。实验性 handoff 不属于 `runtime-min-version` 和 `runtime-full-version` 所表示的命令覆盖范围。请参阅[已发布的运行时版本](https://github.com/abruption/session-peer/releases/tag/v1.3.0)。
 
 - [发送说明](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#delivery-explanation)：`send --dry-run --explain` 使用常规消息输入，支持本地、SSH 和配对路由，仅输出文本。`doctor --explain` 描述诊断时刻的状态，而非所选目标的就绪状态；`handoff status --explain` 描述已保存的只读证据。与 JSON 以及 handoff SEND 的 correlation、ACK、observe、wait 组合均被拒绝。说明复用现有结果，不增加探测、激活、提交或收据权限；原有 dry-run 版本检查另行执行。配对上下文由现有探测协商，受允许列表和 8 KiB 上限约束；较旧接收器保留已知的原生事实，缺失信息保持 unknown。预览不授予权限、不预留目标，也不证明 ACK。退出码 0 本身不能证明没有提交；unknown 或意外提交均不允许自动重发。wake 仍需用户明确要求。
 - [路由预设](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#route-presets)和独立的[接收者地址簿](https://github.com/abruption/session-peer/blob/v1.3.0/docs/cli-reference.md#recipient-addressbook-v130)仅支持 macOS、Linux 的本地或 SSH Claude、Codex。仅按用户请求管理条目。`preset show` 读取已存路由及修订值，`list --preset` 搜索当前会话。实际预设发送要求 `--to` 和 `--preset-revision`；replace/remove 使用 `--expect-revision`。`dp1` 是值的哈希，恢复相同名称和路由会得到相同值；后续修改不会取消已完成路由展开的调用。地址 add/reselect 前，应结合观测修订值 `as1` 审查 `address resolve` 的结果；实际发送要求当前 `--address-revision`（`ab1`）及精确的规范目标 `--confirm-target`。reselect/remove 检查修订值，每次 add/reselect 都创建新的 binding ID。Claude 保留 `tg1`；Codex 的 `aw1` 是重新检查的 writer 观测值，不支持代次识别，也不保证存储或运行实例的原子一致性。SSH 绑定实际选择连接中验证的密钥，并在发送时固定使用。discover 最多检查明确选择的 16 个地址，合并相同路由、home 和密钥上下文，并保留部分失败结果；不会增加网络扫描、广播或自动重选。标签和修订值不认证人员、不授予权限，也不证明 ACK。私有存储、ACL 或挂载检查拒绝时，应停止并交由操作人员审查，不得修复权限或自动改走其他路由。
@@ -98,7 +98,7 @@ Node Control 的 Better Auth/core 1.7.7 修改不属于 Python 制品，需要�
 
 ## Python 1.4 MCP 使用流程
 
-以下可选 MCP 工具及结构化 CLI 预览由[已发布运行时 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0)、源码 `476c67e636ef02cb93797dd2f42252dfe577625f` 支持。使用前应检查所选 CLI 的版本和帮助信息；调用 MCP 时，还应检查运行中服务器的包环境；旧版本的开发版帮助并不证明公开功能支持。基本 CLI 兼容性下限仍为 0.9.1，接收器 `codexBin` 的独立下限仍为 1.0.1。本技能修订版介绍了新的可选路径，因此公开覆盖基准为 1.7.0。历史上的 1.3.0、1.3.2 功能要求与链接继续有效。
+以下可选 MCP 工具及结构化 CLI 预览由[已发布运行时 1.4.0](https://github.com/abruption/session-peer/releases/tag/v1.4.0)、源码 `476c67e636ef02cb93797dd2f42252dfe577625f` 支持。使用前应检查所选 CLI 的版本和帮助信息；调用 MCP 时，还应检查运行中服务器的包环境；旧版本的开发版帮助并不证明公开功能支持。基本 CLI 兼容性下限仍为 0.9.1，接收器 `codexBin` 的独立下限仍为 1.0.1。本技能修订版介绍了新的可选路径，因此公开覆盖基准为 1.7.2。历史上的 1.3.0、1.3.2 功能要求与链接继续有效。
 
 运行时发布不会发布或安装此独立管理的技能。须核对记录的源码和哈希后，才可采用另行批准的已发布技能版本。技能 PR、合并、标签、发布，以及依据准确的已发布技能源码更新 Python 兼容副本，都是独立操作。
 
@@ -139,7 +139,7 @@ Node Control 的 Better Auth/core 1.7.7 修改不属于 Python 制品，需要�
 
 在运行时 1.5.0 中，原有的六个工具、项目结果 payload 的 `schemaVersion:1`、策略版本 1/2、权限、主机审批以及 unknown/禁止自动重试的行为均不变。SDK 2 的 subscriptions 仍禁用，不新增 subscription/listen、status 或 wait 接口。SDK major 与策略 schema、技能版本不同。此维护配置不新增 CLI/工具路径，因此 技能 0.5.2 将 full coverage 保持在 1.4.0，并单独注明 SDK 2 需要运行时 1.5.0。上文 1.3.2 的 SDK 约束及带日期的 CI 数量仍是历史事实，而非 SDK 2 的验收记录。
 
-SDK 2 的 Python 属性与 camelCase wire 别名在内部适配。不要假定不同协商协议版本中，由 SDK 生成的结果 envelope 或 capability 字段具有完全相同的字节；内部项目结果 JSON 不变。对于受限的 metadata/preflight/diagnostic 结果，64 KiB 是上限，并不保证接受所有更小的 payload。SDK 2 即使在 legacy 连接中，也会将现代服务器身份 metadata 计入大小，因此可能保守地拒绝 SDK 1 能接受的临界结果。应保留拒绝/unknown 证据及现有禁止重发规则，不得据此推定重试权限。成功的既有 legacy list/send payload 不会获得新的全局大小限制。
+SDK 2 的 Python 属性与 camelCase wire 别名在内部适配。不要假定不同协商协议版本中，由 SDK 生成的结果 envelope 或 capability 字段具有完全相同的字节；内部项目结果 JSON 不变。对于受限的 metadata/preflight/diagnostic 结果，64 KiB 是上限，并不保证接受所有更小的 payload。SDK 2 即使在 legacy 连接中，也会将现代服务器身份 metadata 计入大小，因此可能保守地拒绝 SDK 1 能接受的临界结果。应保留拒绝/unknown 证据及现有禁止重发规则，不得据此推定重试权限。
 
 1.5.0 源码定义四个 SDK 配置（最低 1.30.0、最新兼容 1.x、最低 2.3.0、最新兼容 2.x），与 macOS/Linux、Python 3.10/3.13/3.14 组合，共 24 个 CI 单元。各配置的版本/审计报告及协议 fixture 是独立证据，不是本技能执行的测试；它们没有测试每个传递依赖各自的最低版本，也不构成新增 native/SSH/ACK/live OAuth 验证。参见[验证范围](https://github.com/abruption/session-peer/blob/v1.5.0/docs/mcp.md#validation)。
 
@@ -170,6 +170,14 @@ Abruption 托管的 Relay 已于 2026-11-27 停止服务。Direct 配对和由�
 先运行 `steer inspect`，指定准确的 `codex:UUID`，以及可信 Codex 可执行文件和预期主目录的绝对路径。使用同一目标、端点、可执行文件和主目录，在 60 秒内将返回的 `targetToken` 传给 `steer submit --target-token`。此令牌可以重复使用，且无法防止重复提交。试运行会检查连接和元数据，不提交输入。获准提交时，提供一条最多 64 KiB 的 UTF-8 消息。Linux/macOS 可使用 `--stdin`，所有受支持的平台均可使用 `--message-file`。
 
 通过 `--json` 查看 `status` 和 `submitted`。`accepted` 表示 App Server 已接受针对所观察轮次的提交。仅凭非零退出码无法确定输入是否已提交。消息消费、ACK 和任务完成需要另行确认。遇到 `unknown` 时保留结果和原始尝试，不要自动重试或切换到 `send`。命令示例及 Windows 令牌配置参见 [CLI 参考](https://github.com/abruption/session-peer/blob/v1.7.0/docs/cli-reference.md#local-codex-steering)。
+
+## Python 1.7.2 的 MCP 输出和本机 Codex 查询上限
+
+进行普通 MCP 调用时，请确认运行中的服务端版本。1.7.2 对 CLI 标准输出的采集上限为 4 MiB，对标准错误的采集上限为 64 KiB。这与 MCP 分页和元数据结果的大小限制分别计算。任一输出流超限时，即使开头是有效的 JSON，也会以 `cli_output_limit` 拒绝整份采集结果。发送时出现此错误，应保留原始尝试并报告提交结果未知。请勿自动重发或切换路径。参见 [MCP 参考](https://github.com/abruption/session-peer/blob/v1.7.2/docs/mcp.md)。
+
+如需明确限制本机 Codex 查询的源行数，请确认所选 Python CLI 为 1.7.2 或更新版本，并且 `list --help` 列出了 `--codex-source-limit`。`list --agent codex --codex-source-limit N` 中的 N 为 1 到 20,000 的整数。该选项仅适用于本机。即使退出码为 0，也要检查 JSON 中的 `discovery.codex.truncated`。值为 true 时，前 N 行属于请求范围，最后一条额外记录用于标记超限，应从目标选择中排除。参见 [CLI 参考](https://github.com/abruption/session-peer/blob/v1.7.2/docs/cli-reference.md#quick-start)。
+
+1.7.2 MCP 服务端对本机 Codex 分页查询在源头应用既有的 20,000 行快照上限，独立于请求的页大小。行数超限仍以 `collection_row_limit` 拒绝，提前触发输出采集上限时可能以 `collection_output_limit` 拒绝。这两种拒绝均不会创建新快照或游标。更改页大小不会改变源行数上限。请保持已获准的路径并报告拒绝。为兼容较早的远程 CLI，SSH 查询不会传递此选项。参见 [MCP 参考](https://github.com/abruption/session-peer/blob/v1.7.2/docs/mcp.md)。
 
 ## 安装技能
 
