@@ -16,11 +16,12 @@ Runtime 0.2.0 added combined listing, bounded known Codex homes, guarded live-wr
 | TS skill `0.3.0` | Version declared by `session-peer-ts/SKILL.md`; metadata is not publication evidence |
 | TS revision tag `session-peer-ts-v0.3.0` | Select only after verifying its approved release, peeled source commit and canonical content hash |
 | TS runtime `0.4.0` | Published npm package `session-peer`; does not publish or install this skill |
+| TS runtime [`0.7.0`](https://github.com/abruption/session-peer-ts/releases/tag/v0.7.0) | Published core npm package `session-peer`. Doctor accepts the four exact profiles in the compatibility matrix. |
 | `runtime-min-version` = `0.1.0` | CLI compatibility floor for the explicitly documented ordinary baseline |
 | `runtime-full-version` = `0.4.0` | Feature coverage reference; not a security/latest marker or universal platform guarantee |
-| Skill doctor acceptance | Public runtime `0.4.0` explicitly accepts skill `0.3.0`; public `0.3.2`–`0.3.6` reject that profile |
+| Skill doctor acceptance | Public runtimes `0.4.0` and `0.7.0` explicitly accept skill `0.3.0`; public `0.3.2`–`0.3.6` reject that profile |
 
-Minimum/full and doctor acceptance are separate contracts. A numerically sufficient runtime may reject a newer profile. Help proves option presence only; permissions, native/platform prerequisites, allowlists, storage and writer guards still apply. See the [finite support matrix and normative definitions](typescript-compatibility.md#minimum-full-features-and-guard-acceptance). Do not change metadata to hide a mismatch or infer support for future versions. A compatible metadata check is not content authentication, permission to send, consumption or ACK.
+Use the [finite support matrix](typescript-compatibility.md#published-runtime-040-and-skill-030-profile) for exact runtime/profile pairs and the [normative definitions](typescript-compatibility.md#minimum-full-features-and-guard-acceptance) for interpreting them. Doctor reports metadata acceptance. If it rejects a profile, check the installed runtime and skill versions against the matrix. For each operation, check the CLI help, permissions, platform and native prerequisites, allowlists, storage and writer guards. Verify skill publication and content using the installation procedure below. Verify message consumption or ACK with evidence specific to each.
 
 ## Install, update, and remove the skill
 
